@@ -15,6 +15,18 @@ interface CoreUpdater {
         coreIDs: List<CoreID>,
     )
 
+    /** Reports whether [coreID] is bundled, downloaded or missing. */
+    suspend fun getCoreInfo(
+        context: Context,
+        coreID: CoreID,
+    ): CoreInfo
+
+    /** Removes a downloaded core. Bundled cores are left untouched. */
+    suspend fun deleteCore(
+        context: Context,
+        coreID: CoreID,
+    )
+
     interface CoreManagerApi {
         @GET
         @Streaming

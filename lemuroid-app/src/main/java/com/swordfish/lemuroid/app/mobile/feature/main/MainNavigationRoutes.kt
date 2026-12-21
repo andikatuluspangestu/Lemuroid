@@ -85,6 +85,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_CORE_MANAGER(
+        route = "settings/coremanager",
+        titleId = R.string.settings_title_core_manager,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_INPUT_DEVICES(
         route = "settings/inputdevices",
         titleId = R.string.settings_title_gamepad_settings,

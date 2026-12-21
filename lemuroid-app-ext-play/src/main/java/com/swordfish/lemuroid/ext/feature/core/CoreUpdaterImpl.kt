@@ -11,6 +11,8 @@ import com.google.android.play.core.ktx.sessionId
 import com.google.android.play.core.splitinstall.SplitInstallManager
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory
 import com.swordfish.lemuroid.common.coroutines.retry
+import com.swordfish.lemuroid.lib.core.CoreInfo
+import com.swordfish.lemuroid.lib.core.CoreInstallState
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.tasks.await
 import retrofit2.Retrofit
 import kotlin.time.Duration.Companion.seconds
 
@@ -46,6 +49,29 @@ class CoreUpdaterImpl(
         }
 
         log("downloadCores has terminated")
+    }
+
+    override suspend fun getCoreInfo(
+        context: Context,
+        coreID: CoreID,
+    ): CoreInfo {
+        val installed = computePlayModuleName(coreID) in SplitInstallManagerFactory.create(context).installedModules
+        // Play does not tell the size of a feature module, nor whether it ships with the base install.
+        return CoreInfo(
+            coreID,
+            if (installed) CoreInstallState.INSTALLED else CoreInstallState.NOT_INSTALLED,
+        )
+    }
+
+    override suspend fun deleteCore(
+        context: Context,
+        coreID: CoreID,
+    ) {
+        // Play removes the module when it needs the space: this is only a request.
+        SplitInstallManagerFactory.create(context)
+            .deferredUninstall(listOf(computePlayModuleName(coreID)))
+            .await()
+        CoreID.getAssetManager(coreID).clearAssets(directoriesManager)
     }
 
     private suspend fun installCores(

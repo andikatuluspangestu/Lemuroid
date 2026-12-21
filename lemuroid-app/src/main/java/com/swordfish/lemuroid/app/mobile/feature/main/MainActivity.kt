@@ -45,6 +45,8 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsViewMo
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.savesync.SaveSyncSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.savesync.SaveSyncSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsScreen
@@ -68,6 +70,7 @@ import com.swordfish.lemuroid.lib.library.MetaSystemID
 import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -104,6 +107,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
     lateinit var inputDeviceManager: InputDeviceManager
 
     private val reviewManager = ReviewManager()
+    @Inject
+    lateinit var coreUpdater: CoreUpdater
+
 
     private val mainViewModel: MainViewModel by viewModels {
         MainViewModel.Factory(applicationContext, saveSyncManager)
@@ -339,6 +345,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                     factory =
                                         SaveSyncSettingsViewModel.Factory(
                                             application,
+                    composable(MainRoute.SETTINGS_CORE_MANAGER) {
+                        CoreManagerScreen(
+                            modifier = Modifier.padding(padding),
+                            viewModel =
+                                viewModel(
+                                    factory = CoreManagerViewModel.Factory(applicationContext, coreUpdater),
+                                ),
+                        )
+                    }
                                             saveSyncManager,
                                         ),
                                 ),

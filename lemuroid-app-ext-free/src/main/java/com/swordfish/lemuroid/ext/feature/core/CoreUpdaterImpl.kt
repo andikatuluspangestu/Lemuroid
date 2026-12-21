@@ -25,6 +25,8 @@ import android.net.Uri
 import android.os.Build
 import com.swordfish.lemuroid.common.files.safeDelete
 import com.swordfish.lemuroid.common.kotlin.writeToFile
+import com.swordfish.lemuroid.lib.core.CoreInfo
+import com.swordfish.lemuroid.lib.core.CoreInstallState
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
@@ -60,6 +62,37 @@ class CoreUpdaterImpl(
             .onEach { retrieveAssets(it, sharedPreferences) }
             .onEach { retrieveFile(context, it) }
             .collect()
+    }
+
+    override suspend fun getCoreInfo(
+        context: Context,
+        coreID: CoreID,
+    ): CoreInfo =
+        withContext(Dispatchers.IO) {
+            val bundled = findBundledLibrary(context, coreID)
+            if (bundled != null) {
+                return@withContext CoreInfo(coreID, CoreInstallState.BUNDLED, bundled.length())
+            }
+
+            val downloaded = File(File(directoriesManager.getCoresDirectory(), CORES_VERSION), coreID.libretroFileName)
+            if (downloaded.exists()) {
+                CoreInfo(coreID, CoreInstallState.INSTALLED, downloaded.length())
+            } else {
+                CoreInfo(coreID, CoreInstallState.NOT_INSTALLED)
+            }
+        }
+
+    override suspend fun deleteCore(
+        context: Context,
+        coreID: CoreID,
+    ) {
+        withContext(Dispatchers.IO) {
+            if (findBundledLibrary(context, coreID) != null) return@withContext
+
+            File(File(directoriesManager.getCoresDirectory(), CORES_VERSION), coreID.libretroFileName)
+                .safeDelete()
+            CoreID.getAssetManager(coreID).clearAssets(directoriesManager)
+        }
     }
 
     private suspend fun retrieveFile(

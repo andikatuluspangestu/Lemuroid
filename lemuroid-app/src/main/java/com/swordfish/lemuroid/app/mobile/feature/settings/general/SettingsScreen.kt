@@ -89,6 +89,13 @@ private fun MiscSettings(
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
         )
         LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_core_manager)) },
+            subtitle = {
+                Text(text = stringResource(id = R.string.settings_description_core_manager))
+            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORE_MANAGER) },
+        )
+        LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_display_bios_info))
