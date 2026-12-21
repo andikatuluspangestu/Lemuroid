@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="360"
+    android:viewportHeight="360">
+  <!-- Generic feature phone: body, screen cut-out and keypad. -->
+  <path
+      android:fillColor="#FFFFFFFF"
+      android:fillType="evenOdd"
+      android:pathData="M120,40h120a20,20 0,0 1,20 20v240a20,20 0,0 1,-20 20H120a20,20 0,0 1,-20 -20V60a20,20 0,0 1,20 -20zM130,70v110h100V70zM135,205a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM174,205a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM213,205a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM135,240a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM174,240a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM213,240a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM135,275a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM174,275a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM213,275a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z"/>
+</vector>

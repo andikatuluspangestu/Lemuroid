@@ -6,6 +6,7 @@ import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
 import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 class GameLauncher(
     private val coresSelection: CoresSelection,
     private val gameLaunchTaskHandler: GameLaunchTaskHandler,
+    private val retrogradeDb: RetrogradeDatabase,
 ) {
     @OptIn(DelicateCoroutinesApi::class)
     fun launchGameAsync(
@@ -29,6 +31,15 @@ class GameLauncher(
 
         GlobalScope.launch {
             val system = GameSystem.findById(game.systemId)
+
+            val externalLauncher = system.externalLauncher
+            if (externalLauncher != null) {
+                if (ExternalGameLauncher.launch(activity, externalLauncher, game)) {
+                    retrogradeDb.gameDao().update(game.copy(lastPlayedAt = System.currentTimeMillis()))
+                }
+                return@launch
+            }
+
             val coreConfig = coresSelection.getCoreConfigForSystem(system)
             gameLaunchTaskHandler.handleGameStart(activity.applicationContext)
             BaseGameActivity.launchGame(activity, coreConfig, game, loadSave, leanback)

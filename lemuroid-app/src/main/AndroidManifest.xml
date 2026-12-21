@@ -17,6 +17,11 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
+    <!-- Needed to detect external emulators (J2ME Loader) on Android 11+. -->
+    <queries>
+        <package android:name="ru.playsoftware.j2meloader" />
+    </queries>
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.VIBRATE" />

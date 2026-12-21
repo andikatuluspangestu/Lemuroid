@@ -38,6 +38,7 @@ data class GameSystem(
     val hasMultiDiskSupport: Boolean = false,
     val fastForwardSupport: Boolean = true,
     val hasTouchScreen: Boolean = false,
+    val externalLauncher: ExternalLauncher? = null,
 ) {
     companion object {
         private val SYSTEMS =
@@ -1296,6 +1297,23 @@ data class GameSystem(
                     ),
                     uniqueExtensions = listOf("3ds"),
                     hasTouchScreen = true,
+                ),
+                GameSystem(
+                    SystemID.J2ME,
+                    "J2ME",
+                    R.string.game_system_title_j2me,
+                    R.string.game_system_abbr_j2me,
+                    // J2ME games are not run by a libretro core: they are handed over to J2ME Loader.
+                    emptyList(),
+                    uniqueExtensions = listOf("jar", "jad"),
+                    fastForwardSupport = false,
+                    externalLauncher =
+                        ExternalLauncher(
+                            packageName = "ru.playsoftware.j2meloader",
+                            appName = "J2ME Loader",
+                            mimeType = "application/java-archive",
+                            storeUrl = "https://f-droid.org/packages/ru.playsoftware.j2meloader/",
+                        ),
                 ),
             )
 

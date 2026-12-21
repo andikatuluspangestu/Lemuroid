@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
 import android.net.Uri
+import com.swordfish.lemuroid.lib.library.GameSystem
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -161,14 +162,17 @@ private fun ContextActionContent(
                 selectedGameState.value = null
             },
         )
-        ContextActionEntry(
-            label = stringResource(id = R.string.game_context_menu_restart),
-            icon = Icons.Default.RestartAlt,
-            onClick = {
-                onGameRestart(selectedGame)
-                selectedGameState.value = null
-            },
-        )
+        // Games handed over to an external app have no restart concept.
+        if (GameSystem.findById(selectedGame.systemId).externalLauncher == null) {
+            ContextActionEntry(
+                label = stringResource(id = R.string.game_context_menu_restart),
+                icon = Icons.Default.RestartAlt,
+                onClick = {
+                    onGameRestart(selectedGame)
+                    selectedGameState.value = null
+                },
+            )
+        }
 
         if (selectedGame.isFavorite) {
             ContextActionEntry(

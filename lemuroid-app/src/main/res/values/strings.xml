@@ -214,6 +214,8 @@
         <b>&#8226;Why aren\'t my games detected?</b><br/>
         If your games are compressed, try uncompressing them. If this doesn\'t work try putting ROMs into separate directories, one for each system with the following names: $SYSTEMS.
     ]]></string>
+    <string name="external_launcher_missing_app">%1$s is required to play this game. Opening its download page.</string>
+    <string name="external_launcher_cannot_open">%1$s could not open this game.</string>
 
     <string name="lemuroid_crash_disclamer">It looks like the Libretro core has experienced an unexpected issue. If it\'s persistent please try the following:\n
         \n\u2022 Disable auto-save and re-run the game

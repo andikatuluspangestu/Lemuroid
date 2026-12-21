@@ -16,6 +16,7 @@ import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.IntoMap
 import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import timber.log.Timber
@@ -52,6 +53,8 @@ class CoreUpdateWork(context: Context, workerParams: WorkerParameters) :
                 retrogradeDatabase.gameDao().selectSystems()
                     .asFlow()
                     .map { GameSystem.findById(it) }
+                    // Systems handled by an external app have no libretro core to download.
+                    .filter { it.externalLauncher == null }
                     .map { coresSelection.getCoreConfigForSystem(it) }
                     .map { it.coreID }
                     .toList()
