@@ -80,6 +80,7 @@ enum class TouchControllerID {
     WS_LANDSCAPE,
     WS_PORTRAIT,
     NINTENDO_3DS,
+    GBC,
     ;
 
     class Config(
@@ -97,6 +98,12 @@ enum class TouchControllerID {
         fun getConfig(id: TouchControllerID): Config {
             return when (id) {
                 GB ->
+                    Config(
+                        { modifier, settings -> GBLeft(modifier, settings) },
+                        { modifier, settings -> GBRight(modifier, settings) },
+                    )
+
+                GBC ->
                     Config(
                         { modifier, settings -> GBLeft(modifier, settings) },
                         { modifier, settings -> GBRight(modifier, settings) },

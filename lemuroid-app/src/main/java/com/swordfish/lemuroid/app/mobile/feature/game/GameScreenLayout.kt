@@ -2,7 +2,9 @@ package com.swordfish.lemuroid.app.mobile.feature.game
 
 import androidx.constraintlayout.compose.ChainStyle
 import androidx.constraintlayout.compose.ConstraintSet
+import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.Dimension
+import com.swordfish.touchinput.radial.layouts.GbcShell
 
 object GameScreenLayout {
     const val CONSTRAINTS_BOTTOM_CONTAINER = "bottomContainer"
@@ -12,15 +14,52 @@ object GameScreenLayout {
     const val CONSTRAINTS_RIGHT_PAD = "rightPad"
     const val CONSTRAINTS_GAME_VIEW = "gameView"
     const val CONSTRAINTS_GAME_CONTAINER = "gameContainer"
+    const val CONSTRAINTS_GBC_SHELL = "gbcShell"
 
     fun buildConstraintSet(
         isLandscape: Boolean,
         allowTouchOverlay: Boolean,
+        gbcShell: Boolean = false,
     ): ConstraintSet {
         return when {
+            gbcShell && !isLandscape -> buildConstraintSetGbcShell()
             !isLandscape -> buildConstraintSetPortrait()
             allowTouchOverlay -> buildConstraintSetLandscape()
             else -> buildConstraintSetLandscapeNoOverlay()
+        }
+    }
+
+    private fun buildConstraintSetGbcShell(): ConstraintSet {
+        return ConstraintSet {
+            val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
+            val gameContainer = createRefFor(CONSTRAINTS_GAME_CONTAINER)
+            val shell = createRefFor(CONSTRAINTS_GBC_SHELL)
+            val screenBottom = createGuidelineFromTop(GbcShell.SCREEN_BOTTOM_FRACTION)
+
+            constrain(gameView) {
+                width = Dimension.fillToConstraints
+                height = Dimension.fillToConstraints
+                top.linkTo(parent.top, margin = 14.dp)
+                absoluteLeft.linkTo(parent.absoluteLeft, margin = 6.dp)
+                absoluteRight.linkTo(parent.absoluteRight, margin = 6.dp)
+                bottom.linkTo(screenBottom)
+            }
+
+            constrain(shell) {
+                width = Dimension.fillToConstraints
+                height = Dimension.fillToConstraints
+                top.linkTo(parent.top)
+                bottom.linkTo(parent.bottom)
+                absoluteLeft.linkTo(parent.absoluteLeft)
+                absoluteRight.linkTo(parent.absoluteRight)
+            }
+
+            constrain(gameContainer) {
+                absoluteLeft.linkTo(gameView.absoluteLeft)
+                absoluteRight.linkTo(gameView.absoluteRight)
+                top.linkTo(gameView.top)
+                bottom.linkTo(gameView.bottom)
+            }
         }
     }
 

@@ -56,7 +56,10 @@ import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.layouts.GbcShellControls
+import com.swordfish.touchinput.radial.layouts.GbcShellFrame
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import com.swordfish.touchinput.radial.settings.TouchControllerID
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.GlassSurface
 import com.swordfish.touchinput.radial.ui.LemuroidButtonPressFeedback
@@ -148,12 +151,19 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                 gameView.viewport = viewport
             }
 
+            val gbcShellActive =
+                !isLandscape &&
+                    touchControllerSettings != null &&
+                    currentControllerConfig?.touchControllerID == TouchControllerID.GBC &&
+                    touchControlsVisibleState.value
+
             ConstraintLayout(
                 modifier = Modifier.fillMaxSize(),
                 constraintSet =
                     GameScreenLayout.buildConstraintSet(
                         isLandscape,
                         currentControllerConfig?.allowTouchOverlay ?: true,
+                        gbcShellActive,
                     ),
             ) {
                 Box(
@@ -171,7 +181,20 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
 
                 if (isVisible) {
                     CompositionLocalProvider(LocalLemuroidPadTheme provides LemuroidPadTheme()) {
-                        if (!isLandscape) {
+                        if (gbcShellActive) {
+                            GbcShellFrame(
+                                modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
+                                screenRect =
+                                    if (fullPos != null && viewPos != null) {
+                                        viewPos.translate(-fullPos.topLeft)
+                                    } else {
+                                        null
+                                    },
+                            )
+                            GbcShellControls(
+                                modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
+                            )
+                        } else if (!isLandscape) {
                             PadContainer(
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_BOTTOM_CONTAINER),
                             )
@@ -184,12 +207,12 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             )
                         }
 
-                        leftGamePad?.invoke(
+                        if (!gbcShellActive) leftGamePad?.invoke(
                             this,
                             Modifier.layoutId(GameScreenLayout.CONSTRAINTS_LEFT_PAD),
                             touchControllerSettings,
                         )
-                        rightGamePad?.invoke(
+                        if (!gbcShellActive) rightGamePad?.invoke(
                             this,
                             Modifier.layoutId(GameScreenLayout.CONSTRAINTS_RIGHT_PAD),
                             touchControllerSettings,
