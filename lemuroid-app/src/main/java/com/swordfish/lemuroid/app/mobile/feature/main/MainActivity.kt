@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,8 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSetti
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.LicensesScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionScreen
@@ -59,6 +62,7 @@ import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsScreen
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsViewModel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberAppDarkTheme
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
@@ -142,7 +146,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun MainScreen(navController: NavHostController) {
-        AppTheme {
+        val darkTheme = rememberAppDarkTheme()
+        DisposableEffect(darkTheme) {
+            enableEdgeToEdge(
+                SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+                SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+            )
+            onDispose { }
+        }
+        AppTheme(darkTheme = darkTheme) {
             val navBackStackEntry = navController.currentBackStackEntryAsState()
             val currentDestination = navBackStackEntry.value?.destination
             val currentRoute =
@@ -345,6 +357,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                 ),
                         )
                     }
+                    composable(MainRoute.SETTINGS_ABOUT) {
+                        AboutScreen(
+                            modifier = Modifier.padding(padding),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_LICENSES) {
+                        LicensesScreen(modifier = Modifier.padding(padding))
+                    }
                     composable(MainRoute.SETTINGS_CORE_MANAGER) {
                         CoreManagerScreen(
                             modifier = Modifier.padding(padding),
@@ -399,21 +420,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
             )
 
             if (infoDialogDisplayed.value) {
-                val message =
-                    remember {
-                        val systemFolders =
-                            SystemID.values()
-                                .joinToString(", ") { "<i>${it.dbname}</i>" }
-
-                        getString(R.string.lemuroid_help_content)
-                            .replace("\$SYSTEMS", systemFolders)
-                    }
-
-                AlertDialog(
-                    text = { HtmlText(text = message) },
-                    onDismissRequest = { infoDialogDisplayed.value = false },
-                    confirmButton = { },
-                )
+                InfoDialog(onDismiss = { infoDialogDisplayed.value = false })
             }
         }
     }

@@ -260,4 +260,41 @@
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
 
+
+    <string name="settings_title_theme">Tema</string>
+    <string-array name="pref_key_theme_mode_display_names">
+        <item>Ikuti sistem</item>
+        <item>Terang</item>
+        <item>Gelap</item>
+    </string-array>
+
+    <string name="settings_title_about">Tentang</string>
+    <string name="settings_description_about">Versi, kredit, dan kode sumber</string>
+    <string name="settings_title_licenses">Lisensi</string>
+    <string name="settings_description_licenses">Lisensi sumber terbuka, merek dagang, dan kredit</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_tagline">Emulator sumber terbuka untuk game klasik Anda, berbasis core Libretro.</string>
+    <string name="about_source_code">Kode sumber</string>
+    <string name="about_source_code_description">Lihat proyek ini di GitHub</string>
+    <string name="about_upstream">Proyek Lemuroid asli</string>
+    <string name="about_upstream_description">Dibuat oleh Filippo Scognamiglio</string>
+    <string name="about_credits">Lemuroid adalah perangkat lunak bebas di bawah GNU GPL v3. Versi ini menambahkan dukungan J2ME, pengelola core, antarmuka baru, dan terjemahan bahasa Indonesia.</string>
+
+    <string name="licenses_lemuroid_title">Lemuroid</string>
+    <string name="licenses_lemuroid_body">Perangkat lunak bebas di bawah GNU General Public License v3.0. Anda boleh memakai, mempelajari, membagikan, dan mengubahnya dengan ketentuan yang sama.</string>
+    <string name="licenses_cores_title">Core emulator</string>
+    <string name="licenses_cores_body">Game dijalankan oleh core Libretro. Tiap core adalah proyek terpisah dengan lisensinya sendiri; lihat repositori core terkait untuk ketentuan lengkapnya.</string>
+    <string name="licenses_covers_title">Sampul game</string>
+    <string name="licenses_covers_body">Sampul berasal dari proyek libretro-thumbnails. Karya gambar milik penerbit dan pemegang hak masing-masing, dan ditampilkan hanya untuk mengenali game.</string>
+    <string name="licenses_logos_title">Logo konsol dan merek dagang</string>
+    <string name="licenses_logos_body">Logo PlayStation, Sega, dan Atari memakai ikon dari Simple Icons (CC0 1.0). PlayStation, Nintendo, Sega, Atari, dan semua nama serta logo lain adalah merek dagang pemiliknya, dipakai hanya untuk menandai sistem yang didukung. Lemuroid tidak berafiliasi atau didukung oleh mereka.</string>
+    <string name="licenses_libraries_title">Pustaka</string>
+    <string name="licenses_libraries_body">AndroidX, Jetpack Compose, Material Components, Room, Dagger, Coil, dan OkHttp dirilis di bawah Apache License 2.0.</string>
+
+    <string name="help_title">Mulai di sini</string>
+    <string name="help_step_folder_title">Pilih folder game</string>
+    <string name="help_step_folder_body">Salin ROM Anda ke satu folder di perangkat ini, lalu pilih folder itu di Pengaturan. Subfolder tidak masalah. Game muncul setelah pemindaian selesai.</string>
+    <string name="help_step_missing_title">Game tidak muncul?</string>
+    <string name="help_step_missing_body">Jika file terkompres, ekstrak dulu. Jika belum berhasil, letakkan tiap konsol di folder terpisah dengan salah satu nama berikut:</string>
+    <string name="help_got_it">Mengerti</string>
 </resources>

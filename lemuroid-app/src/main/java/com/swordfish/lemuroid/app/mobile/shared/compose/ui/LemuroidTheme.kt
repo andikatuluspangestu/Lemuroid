@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
+import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -8,6 +9,14 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColorScheme =
@@ -78,7 +87,7 @@ private val DarkColorScheme =
 
 @Composable
 fun AppTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = rememberAppDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     val dynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -92,5 +101,29 @@ fun AppTheme(
 
     MaterialTheme(colorScheme = colors) {
         content()
+    }
+}
+
+/** Resolves the theme chosen in Settings (system, light or dark) and follows later changes. */
+@Composable
+fun rememberAppDarkTheme(): Boolean {
+    val context = LocalContext.current
+    val key = stringResource(R.string.pref_key_theme_mode)
+    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
+    var mode by remember { mutableStateOf(preferences.getString(key, "system")) }
+
+    DisposableEffect(preferences, key) {
+        val listener =
+            SharedPreferences.OnSharedPreferenceChangeListener { changed, changedKey ->
+                if (changedKey == key) mode = changed.getString(key, "system")
+            }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
+    return when (mode) {
+        "dark" -> true
+        "light" -> false
+        else -> isSystemInDarkTheme()
     }
 }

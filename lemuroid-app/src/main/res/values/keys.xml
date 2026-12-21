@@ -69,4 +69,11 @@
         <item>@string/viewport_alignment_names_center</item>
         <item>@string/viewport_alignment_names_bottom</item>
     </string-array>
+
+    <string name="pref_key_theme_mode" translatable="false">theme_mode</string>
+    <string-array translatable="false" name="pref_key_theme_mode_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
 </resources>

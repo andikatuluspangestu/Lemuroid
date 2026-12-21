@@ -9,7 +9,9 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.HighQuality
-import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.Stop
@@ -100,14 +102,6 @@ private fun MiscSettings(
             )
         }
         LemuroidSettingsMenuLink(
-            icon = { SettingsIcon(Icons.Outlined.Memory) },
-            title = { Text(text = stringResource(id = R.string.settings_title_open_cores_selection)) },
-            subtitle = {
-                Text(text = stringResource(id = R.string.settings_description_open_cores_selection))
-            },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
-        )
-        LemuroidSettingsMenuLink(
             icon = { SettingsIcon(Icons.Outlined.Download) },
             title = { Text(text = stringResource(id = R.string.settings_title_core_manager)) },
             subtitle = {
@@ -131,6 +125,18 @@ private fun MiscSettings(
                 Text(text = stringResource(id = R.string.settings_description_advanced_settings))
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
+        )
+        LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Info) },
+            title = { Text(text = stringResource(id = R.string.settings_title_about)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_about)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ABOUT) },
+        )
+        LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Description) },
+            title = { Text(text = stringResource(id = R.string.settings_title_licenses)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_licenses)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_LICENSES) },
         )
     }
 }
@@ -172,6 +178,17 @@ private fun GeneralSettings() {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_general)) },
     ) {
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_theme_mode,
+                    "system",
+                    stringListResource(R.array.pref_key_theme_mode_values).toList(),
+                ),
+            icon = { SettingsIcon(Icons.Outlined.DarkMode) },
+            title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
+            items = stringListResource(R.array.pref_key_theme_mode_display_names),
+        )
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_autosave, true),
             icon = { SettingsIcon(Icons.Outlined.Save) },

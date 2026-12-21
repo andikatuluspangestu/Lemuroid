@@ -103,6 +103,18 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_ABOUT(
+        route = "settings/about",
+        titleId = R.string.settings_title_about,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_LICENSES(
+        route = "settings/licenses",
+        titleId = R.string.settings_title_licenses,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     ;
 
     val root = root()
