@@ -1,6 +1,23 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import android.net.Uri
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AspectRatio
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.CloudSync
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Fullscreen
+import androidx.compose.material.icons.outlined.HighQuality
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.SportsEsports
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Vibration
+import com.swordfish.lemuroid.app.utils.android.settings.SettingsIcon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -74,6 +91,7 @@ private fun MiscSettings(
     ) {
         if (isSaveSyncSupported) {
             LemuroidSettingsMenuLink(
+                icon = { SettingsIcon(Icons.Outlined.CloudSync) },
                 title = { Text(text = stringResource(id = R.string.settings_title_save_sync)) },
                 subtitle = {
                     Text(text = stringResource(id = R.string.settings_description_save_sync))
@@ -82,6 +100,7 @@ private fun MiscSettings(
             )
         }
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Memory) },
             title = { Text(text = stringResource(id = R.string.settings_title_open_cores_selection)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_open_cores_selection))
@@ -89,6 +108,7 @@ private fun MiscSettings(
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
         )
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Download) },
             title = { Text(text = stringResource(id = R.string.settings_title_core_manager)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_core_manager))
@@ -96,6 +116,7 @@ private fun MiscSettings(
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORE_MANAGER) },
         )
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Storage) },
             title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_display_bios_info))
@@ -104,6 +125,7 @@ private fun MiscSettings(
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
         )
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Build) },
             title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_advanced_settings))
@@ -125,12 +147,14 @@ private fun InputSettings(navController: NavController) {
                     "press",
                     stringListResource(R.array.pref_key_haptic_feedback_mode_values),
                 ),
+            icon = { SettingsIcon(Icons.Outlined.Vibration) },
             title = {
                 Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
             },
             items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
         )
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.SportsEsports) },
             title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
             subtitle = {
                 Text(text = stringResource(id = R.string.settings_description_gamepad_settings))
@@ -150,16 +174,19 @@ private fun GeneralSettings() {
     ) {
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_autosave, true),
+            icon = { SettingsIcon(Icons.Outlined.Save) },
             title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_autosave)) },
         )
         LemuroidSettingsSwitch(
             state = immersiveMode,
+            icon = { SettingsIcon(Icons.Outlined.Fullscreen) },
             title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
         )
         LemuroidSettingsSwitch(
             state = hdMode,
+            icon = { SettingsIcon(Icons.Outlined.HighQuality) },
             title = { Text(text = stringResource(id = R.string.settings_title_hd_mode)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_hd_mode)) },
         )
@@ -172,6 +199,7 @@ private fun GeneralSettings() {
                 ),
             steps = 1,
             valueRange = 0f..2f,
+            icon = { SettingsIcon(Icons.Outlined.HighQuality) },
             title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_hd_quality)) },
         )
@@ -183,6 +211,7 @@ private fun GeneralSettings() {
                     "auto",
                     stringListResource(R.array.pref_key_shader_filter_values).toList(),
                 ),
+            icon = { SettingsIcon(Icons.Outlined.Tune) },
             title = { Text(text = stringResource(id = R.string.display_filter)) },
             items = stringListResource(R.array.pref_key_shader_filter_display_names),
         )
@@ -193,6 +222,7 @@ private fun GeneralSettings() {
                     "center",
                     stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
                 ),
+            icon = { SettingsIcon(Icons.Outlined.AspectRatio) },
             title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
             items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
         )
@@ -220,6 +250,7 @@ private fun RomsSettings(
 
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.roms)) }) {
         LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Folder) },
             title = { Text(text = stringResource(id = R.string.directory)) },
             subtitle = { Text(text = currentDirectoryName) },
             onClick = { onChangeFolder() },
@@ -227,11 +258,13 @@ private fun RomsSettings(
         )
         if (scanInProgress) {
             LemuroidSettingsMenuLink(
+                icon = { SettingsIcon(Icons.Outlined.Stop) },
                 title = { Text(text = stringResource(id = R.string.stop)) },
                 onClick = { LibraryIndexScheduler.cancelLibrarySync(context) },
             )
         } else {
             LemuroidSettingsMenuLink(
+                icon = { SettingsIcon(Icons.Outlined.Sync) },
                 title = { Text(text = stringResource(id = R.string.rescan)) },
                 onClick = { LibraryIndexScheduler.scheduleLibrarySync(context) },
                 enabled = !indexingInProgress,
