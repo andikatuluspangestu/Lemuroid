@@ -25,7 +25,7 @@ class GamePresenter(
         viewHolder.mCardView.titleText = game.displayName()
         viewHolder.mCardView.contentText = GameUtils.getGameSubtitle(viewHolder.mCardView.context, game)
         viewHolder.mCardView.setMainImageDimensions(cardSize, cardSize)
-        viewHolder.updateCardViewImage(game)
+        viewHolder.updateCardViewImage(game, cardSize)
         viewHolder.view.setOnCreateContextMenuListener(GameContextMenuListener(gameInteractor, game))
     }
 
@@ -33,6 +33,7 @@ class GamePresenter(
         val cardView = ImageCardView(parent.context)
         cardView.isFocusable = true
         cardView.isFocusableInTouchMode = true
+        cardView.limitTextToSingleLine()
         (cardView.findViewById<View>(androidx.leanback.R.id.content_text) as TextView).setTextColor(Color.LTGRAY)
         return ViewHolder(cardView)
     }
@@ -46,8 +47,11 @@ class GamePresenter(
     class ViewHolder(view: ImageCardView) : Presenter.ViewHolder(view) {
         val mCardView: ImageCardView = view
 
-        fun updateCardViewImage(game: Game) {
-            CoverUtils.loadCover(game, mCardView.mainImageView)
+        fun updateCardViewImage(
+            game: Game,
+            sizePx: Int,
+        ) {
+            CoverUtils.loadCover(game, mCardView.mainImageView, sizePx)
         }
     }
 }

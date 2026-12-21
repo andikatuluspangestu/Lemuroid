@@ -18,10 +18,13 @@ object CoverUtils {
     fun loadCover(
         game: Game,
         imageView: ImageView?,
+        sizePx: Int? = null,
     ) {
         if (imageView == null) return
 
         imageView.load(game.displayCoverUrl(), imageView.context.imageLoader) {
+            // Decode at the display size to avoid oversized bitmaps on low-memory TVs.
+            sizePx?.let { size(it) }
             val fallbackDrawable = getFallbackDrawable(game)
             fallback(fallbackDrawable)
             error(fallbackDrawable)
