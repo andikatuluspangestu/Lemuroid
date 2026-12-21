@@ -92,8 +92,12 @@ class GameLoader(
 
                 val gameFiles =
                     runCatching {
-                        val useVFS = systemCoreConfig.supportsLibretroVFS && directLoad
                         val dataFiles = retrogradeDatabase.dataFileDao().selectDataFilesForGame(game.id)
+                        // Multi-file CD images (one .bin per track) are read with a zero track
+                        // length through virtual files, so those are copied to the cache instead.
+                        val isMultiFileImage = dataFiles.size > 1
+                        val useVFS =
+                            systemCoreConfig.supportsLibretroVFS && directLoad && !isMultiFileImage
                         lemuroidLibrary.getGameFiles(game, dataFiles, useVFS)
                     }.getOrElse { throw it }
 
