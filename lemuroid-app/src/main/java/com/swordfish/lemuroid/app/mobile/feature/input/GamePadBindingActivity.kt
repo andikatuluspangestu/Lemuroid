@@ -31,7 +31,7 @@ class GamePadBindingActivity : RetrogradeActivity() {
         inputBindingUpdater = InputBindingUpdater(inputDeviceManager, intent)
 
         setContent {
-            AppTheme {
+            AppTheme(darkTheme = true) {
                 val focusRequester = remember { FocusRequester() }
 
                 AlertDialog(

@@ -31,7 +31,7 @@ class GamePadShortcutBindingActivity : RetrogradeActivity() {
         shortcutBindingUpdater = ShortcutBindingUpdater(inputDeviceManager, intent)
 
         setContent {
-            AppTheme {
+            AppTheme(darkTheme = true) {
                 val focusRequester = remember { FocusRequester() }
 
                 AlertDialog(
