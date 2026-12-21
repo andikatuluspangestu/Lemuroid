@@ -49,6 +49,7 @@ object CoverUtils {
                     .addNetworkInterceptor(ThrottleFailedThumbnailsInterceptor)
                     .build()
             }
+            .components { add(ThumbnailFallbackInterceptor(applicationContext)) }
             .crossfade(true)
             .interceptorDispatcher(Dispatchers.IO)
             .diskCachePolicy(CachePolicy.ENABLED)

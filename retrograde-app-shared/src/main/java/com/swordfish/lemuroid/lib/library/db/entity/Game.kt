@@ -55,7 +55,8 @@ data class Game(
 ) : Serializable {
 
     fun displayName(): String = customName ?: title
-    fun displayCoverUrl(): String? = customCoverUri ?: remoteCoverUrl()
+    fun displayCoverUrl(): String? =
+        customCoverUri ?: remoteCoverUrl() ?: LibretroThumbnails.guessBoxArtUrl(systemId, title)
 
     /** The remote cover URL, also for games indexed when covers were hosted elsewhere. */
     fun remoteCoverUrl(): String? = coverFrontUrl?.let { LibretroThumbnails.normalize(it) }
