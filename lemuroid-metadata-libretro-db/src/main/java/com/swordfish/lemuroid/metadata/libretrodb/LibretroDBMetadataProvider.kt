@@ -32,6 +32,7 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
                     ?: findBySerial(storageFile, db)
                     ?: findByFilename(db, storageFile)
                     ?: findByPathAndFilename(db, storageFile)
+                    ?: findByDiscImageName(db, storageFile)
                     ?: findByUniqueExtension(storageFile)
                     ?: findByKnownSystem(storageFile)
                     ?: findByPathAndSupportedExtension(storageFile)
@@ -73,6 +74,34 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
             .filterNullable { extractGameSystem(it).scanOptions.scanByPathAndFilename }
             .filterNullable { parentContainsSystem(file.path, extractGameSystem(it).id.dbname) }
             ?.let { convertToGameMetadata(it) }
+    }
+
+    /**
+     * CHD files are compressed, so there is no serial or CRC to read from them, and the database
+     * lists the same discs under .cue/.bin/.iso. Disc images are named after the database entry
+     * (No-Intro/Redump naming), so the name without extension identifies them.
+     */
+    private suspend fun findByDiscImageName(
+        db: LibretroDatabase,
+        file: StorageFile,
+    ): GameMetadata? {
+        if (file.extension !in DISC_IMAGE_EXTENSIONS) return null
+
+        val candidates =
+            db.gameDao().findByName("${file.extensionlessName}.%").orEmpty()
+                .filter { rom ->
+                    val system = runCatching { extractGameSystem(rom) }.getOrNull()
+                    system?.supportedExtensions?.contains(file.extension) == true
+                }
+
+        val chosen =
+            candidates.singleOrNull()
+                ?: candidates.singleOrNull {
+                    parentContainsSystem(file.path, extractGameSystem(it).id.dbname)
+                }
+                ?: candidates.distinctBy { it.system }.singleOrNull()?.let { candidates.first() }
+
+        return chosen?.let { convertToGameMetadata(it) }
     }
 
     private fun findByPathAndSupportedExtension(file: StorageFile): GameMetadata? {
@@ -154,6 +183,10 @@ class LibretroDBMetadataProvider(private val ovgdbManager: LibretroDBManager) :
 
     private fun extractGameSystem(rom: LibretroRom): GameSystem {
         return GameSystem.findById(rom.system!!)
+    }
+
+    private companion object {
+        val DISC_IMAGE_EXTENSIONS = setOf("chd", "cue", "iso", "m3u", "pbp", "cso", "img")
     }
 
     private fun computeCoverUrl(
