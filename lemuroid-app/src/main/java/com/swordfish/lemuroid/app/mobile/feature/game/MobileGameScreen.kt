@@ -42,6 +42,9 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import com.swordfish.libretrodroid.GLRetroView
+import com.swordfish.libretrodroid.Variable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -56,9 +59,11 @@ import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
-import com.swordfish.touchinput.radial.layouts.GbcShell
+import com.swordfish.touchinput.radial.layouts.NdsShell
+import com.swordfish.touchinput.radial.layouts.ShellKind
 import com.swordfish.touchinput.radial.layouts.GbcShellControls
 import com.swordfish.touchinput.radial.layouts.GbcShellFrame
+import com.swordfish.touchinput.radial.layouts.screenInset
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.GlassSurface
@@ -151,12 +156,30 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                 gameView.viewport = viewport
             }
 
-            val shellSkin = currentControllerConfig?.touchControllerID?.let { GbcShell.skinFor(it) }
+            val shellSkin = rememberShellSkinSelection(currentControllerConfig?.touchControllerID)
             val gbcShellActive =
                 !isLandscape &&
                     touchControllerSettings != null &&
                     shellSkin != null &&
                     touchControlsVisibleState.value
+
+            val screenSize = LocalConfiguration.current
+            val ndsViewport =
+                if (gbcShellActive && shellSkin?.kind == ShellKind.NINTENDO_DS) {
+                    NdsShell.viewportIn(screenSize.screenWidthDp.dp, screenSize.screenHeightDp.dp)
+                } else {
+                    null
+                }
+            val shellScreenRect = if (fullPos != null && viewPos != null) viewPos.translate(-fullPos.topLeft) else null
+
+            // The DS cores stack both screens in one picture. In the shell they leave a gap for the hinge.
+            val gapController = currentControllerConfig?.touchControllerID
+            LaunchedEffect(ndsViewport != null, gapController) {
+                val key = gapController?.let { NdsShell.gapOptionKey(it) } ?: return@LaunchedEffect
+                viewModel.retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
+                val gap = if (ndsViewport != null) NdsShell.SCREEN_GAP else 0
+                viewModel.retroGameView.retroGameViewFlow().updateVariables(Variable(key, gap.toString()))
+            }
 
             ConstraintLayout(
                 modifier = Modifier.fillMaxSize(),
@@ -165,14 +188,21 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         isLandscape,
                         currentControllerConfig?.allowTouchOverlay ?: true,
                         gbcShellActive,
-                        if (shellSkin?.screenSurround != null) 22.dp else 6.dp,
+                        shellSkin?.screenInset ?: 6.dp,
+                        ndsViewport,
                     ),
             ) {
                 Box(
                     modifier =
                         Modifier
                             .layoutId(GameScreenLayout.CONSTRAINTS_GAME_VIEW)
-                            .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
+                            .then(
+                                if (ndsViewport != null) {
+                                    Modifier
+                                } else {
+                                    Modifier.windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
+                                },
+                            )
                             .onGloballyPositioned { viewportPosition.value = it.boundsInRoot() },
                 )
 
@@ -187,15 +217,12 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             GbcShellFrame(
                                 skin = shellSkin!!,
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
-                                screenRect =
-                                    if (fullPos != null && viewPos != null) {
-                                        viewPos.translate(-fullPos.topLeft)
-                                    } else {
-                                        null
-                                    },
+                                screenRect = shellScreenRect,
                             )
                             GbcShellControls(
                                 skin = shellSkin!!,
+                                screenRect = shellScreenRect,
+                                controller = currentControllerConfig?.touchControllerID,
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
                             )
                         } else if (!isLandscape) {

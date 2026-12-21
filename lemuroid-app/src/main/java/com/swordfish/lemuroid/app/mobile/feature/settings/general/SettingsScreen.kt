@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.HighQuality
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.Stop
@@ -72,7 +73,7 @@ fun SettingsScreen(
             indexingInProgress = indexingInProgress,
             scanInProgress = scanInProgress,
         )
-        GeneralSettings()
+        GeneralSettings(navController = navController)
         InputSettings(navController = navController)
         MiscSettings(
             indexingInProgress = indexingInProgress,
@@ -171,7 +172,7 @@ private fun InputSettings(navController: NavController) {
 }
 
 @Composable
-private fun GeneralSettings() {
+private fun GeneralSettings(navController: NavController) {
     val hdMode = booleanPreferenceState(R.string.pref_key_hd_mode, false)
     val immersiveMode = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false)
 
@@ -188,6 +189,12 @@ private fun GeneralSettings() {
             icon = { SettingsIcon(Icons.Outlined.DarkMode) },
             title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
             items = stringListResource(R.array.pref_key_theme_mode_display_names),
+        )
+        LemuroidSettingsMenuLink(
+            icon = { SettingsIcon(Icons.Outlined.Palette) },
+            title = { Text(text = stringResource(id = R.string.settings_title_shell_skins)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_shell_skins)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SHELL_SKINS) },
         )
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_autosave, true),

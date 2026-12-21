@@ -297,4 +297,15 @@
     <string name="help_step_missing_title">Games not showing up?</string>
     <string name="help_step_missing_body">If the files are compressed, extract them first. If that does not help, put each system in its own folder with one of these names:</string>
     <string name="help_got_it">Got it</string>
+    <string name="settings_title_shell_skins">Console skins</string>
+    <string name="settings_description_shell_skins">Choose the look of the on-screen Game Boy shell</string>
+    <string name="game_menu_shell_skin">Console skin</string>
+    <string name="shell_skin_dmg">Classic gray</string>
+    <string name="shell_skin_pocket">Pocket silver</string>
+    <string name="shell_skin_yellow">Yellow</string>
+    <string name="shell_skin_grape">Grape</string>
+    <string name="shell_skin_kiwi">Kiwi</string>
+    <string name="shell_skin_teal">Teal</string>
+    <string name="shell_skin_atomic">Atomic purple</string>
+    <string name="shell_skin_onyx">Onyx black</string>
 </resources>

@@ -47,6 +47,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSetti
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.skins.ShellSkinsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.LicensesScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
@@ -356,6 +357,9 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                         ),
                                 ),
                         )
+                    }
+                    composable(MainRoute.SETTINGS_SHELL_SKINS) {
+                        ShellSkinsScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_ABOUT) {
                         AboutScreen(

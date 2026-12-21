@@ -103,6 +103,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_SHELL_SKINS(
+        route = "settings/skins",
+        titleId = R.string.settings_title_shell_skins,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_ABOUT(
         route = "settings/about",
         titleId = R.string.settings_title_about,

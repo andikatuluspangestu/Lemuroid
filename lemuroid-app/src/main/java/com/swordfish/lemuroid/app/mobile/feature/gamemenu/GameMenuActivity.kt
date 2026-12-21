@@ -19,6 +19,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.swordfish.lemuroid.app.mobile.feature.game.shellControllerFor
+import com.swordfish.lemuroid.app.mobile.feature.settings.skins.ShellSkinPicker
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
@@ -183,6 +187,16 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                 ) {
                     composable(GameMenuRoute.HOME) {
                         GameMenuHomeScreen(navController, gameMenuRequest, ::onResult)
+                    }
+                    composable(GameMenuRoute.SKINS) {
+                        shellControllerFor(gameMenuRequest.game.systemId)?.let { controller ->
+                            Column(Modifier.verticalScroll(rememberScrollState())) {
+                                ShellSkinPicker(
+                                    controller = controller,
+                                    modifier = Modifier.padding(vertical = 16.dp),
+                                )
+                            }
+                        }
                     }
                     composable(GameMenuRoute.SAVE) {
                         GameMenuStatesScreen(

@@ -21,12 +21,45 @@ object GameScreenLayout {
         allowTouchOverlay: Boolean,
         gbcShell: Boolean = false,
         shellInset: androidx.compose.ui.unit.Dp = 6.dp,
+        ndsViewport: androidx.compose.ui.unit.DpRect? = null,
     ): ConstraintSet {
         return when {
+            gbcShell && !isLandscape && ndsViewport != null -> buildConstraintSetNdsShell(ndsViewport)
             gbcShell && !isLandscape -> buildConstraintSetGbcShell(shellInset)
             !isLandscape -> buildConstraintSetPortrait()
             allowTouchOverlay -> buildConstraintSetLandscape()
             else -> buildConstraintSetLandscapeNoOverlay()
+        }
+    }
+
+    private fun buildConstraintSetNdsShell(viewport: androidx.compose.ui.unit.DpRect): ConstraintSet {
+        return ConstraintSet {
+            val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
+            val gameContainer = createRefFor(CONSTRAINTS_GAME_CONTAINER)
+            val shell = createRefFor(CONSTRAINTS_GBC_SHELL)
+
+            constrain(gameView) {
+                width = Dimension.value(viewport.right - viewport.left)
+                height = Dimension.value(viewport.bottom - viewport.top)
+                top.linkTo(parent.top, margin = viewport.top)
+                absoluteLeft.linkTo(parent.absoluteLeft, margin = viewport.left)
+            }
+
+            constrain(shell) {
+                width = Dimension.fillToConstraints
+                height = Dimension.fillToConstraints
+                top.linkTo(parent.top)
+                bottom.linkTo(parent.bottom)
+                absoluteLeft.linkTo(parent.absoluteLeft)
+                absoluteRight.linkTo(parent.absoluteRight)
+            }
+
+            constrain(gameContainer) {
+                absoluteLeft.linkTo(gameView.absoluteLeft)
+                absoluteRight.linkTo(gameView.absoluteRight)
+                top.linkTo(gameView.top)
+                bottom.linkTo(gameView.bottom)
+            }
         }
     }
 

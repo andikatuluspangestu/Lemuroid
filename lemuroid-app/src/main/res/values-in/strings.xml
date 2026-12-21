@@ -297,4 +297,15 @@
     <string name="help_step_missing_title">Game tidak muncul?</string>
     <string name="help_step_missing_body">Jika file terkompres, ekstrak dulu. Jika belum berhasil, letakkan tiap konsol di folder terpisah dengan salah satu nama berikut:</string>
     <string name="help_got_it">Mengerti</string>
+    <string name="settings_title_shell_skins">Skin konsol</string>
+    <string name="settings_description_shell_skins">Pilih tampilan bingkai Game Boy di layar</string>
+    <string name="game_menu_shell_skin">Skin konsol</string>
+    <string name="shell_skin_dmg">Abu-abu klasik</string>
+    <string name="shell_skin_pocket">Perak Pocket</string>
+    <string name="shell_skin_yellow">Kuning</string>
+    <string name="shell_skin_grape">Ungu anggur</string>
+    <string name="shell_skin_kiwi">Hijau kiwi</string>
+    <string name="shell_skin_teal">Tosca</string>
+    <string name="shell_skin_atomic">Ungu atomik</string>
+    <string name="shell_skin_onyx">Hitam onyx</string>
 </resources>
