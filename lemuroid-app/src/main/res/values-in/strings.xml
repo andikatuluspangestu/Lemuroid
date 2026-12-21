@@ -1,0 +1,263 @@
+<resources>
+    <string name="title_home">Beranda</string>
+    <string name="title_search">Cari</string>
+    <string name="title_systems">Konsol</string>
+    <string name="title_games">Game</string>
+    <string name="title_settings">Pengaturan</string>
+    <string name="recent">Terbaru</string>
+    <string name="home_open_system">Buka semua game %1$s</string>
+    <string name="favorites">Favorit</string>
+    <string name="discover">Jelajahi</string>
+    <string name="rescan">Pindai ulang</string>
+    <string name="stop">Berhenti</string>
+    <string name="none">Tidak ada</string>
+    <string name="directory">Folder</string>
+    <string name="display_filter">Filter tampilan</string>
+    <string name="roms">ROM</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="settings">Pengaturan</string>
+    <string name="save_sync">Sinkron Simpanan</string>
+    <string name="show_all">Tampilkan semua</string>
+    <string name="back">Kembali</string>
+    <string name="close">Tutup</string>
+
+    <string name="game_page_search_suggestion">Cari game</string>
+
+    <string name="settings_category_general">Umum</string>
+    <string name="settings_category_input">Kontrol</string>
+    <string name="settings_category_misc">Lainnya</string>
+    <string name="settings_title_enable_autosave">Simpan status otomatis</string>
+    <string name="settings_description_enable_autosave">Simpan status saat keluar lewat menu game</string>
+    <string name="settings_title_enable_touch_feedback">Getar saat disentuh</string>
+    <string name="settings_title_tilt_sensitivity">Sensitivitas sensor kemiringan</string>
+    <string name="settings_title_hd_quality">Kualitas mode HD</string>
+    <string name="settings_title_maximum_cache_usage">Batas ukuran cache</string>
+
+    <string name="settings_title_hd_mode">Mode HD</string>
+    <string name="settings_description_hd_mode">Terapkan filter peningkatan resolusi pasca-proses</string>
+    <string name="settings_description_hd_quality">Atur kualitas mode HD</string>
+
+    <string name="settings_title_viewport_alignment">Posisi layar</string>
+
+    <string name="settings_title_immersive_mode">Mode imersif</string>
+    <string name="settings_description_immersive_mode">Mewarnai latar belakang secara dinamis sesuai tampilan game</string>
+
+    <string name="settings_title_gamepad_settings">Perangkat eksternal</string>
+    <string name="settings_description_gamepad_settings">Atur gamepad dan keyboard eksternal</string>
+
+    <string name="settings_retropad_button_name">RetroPad %1$s</string>
+
+    <string name="settings_gamepad_category_enabled">Perangkat aktif</string>
+    <string name="settings_gamepad_category_general">Umum</string>
+    <string name="settings_gamepad_title_reset_bindings">Atur ulang tombol</string>
+    <string name="settings_gamepad_title_game_menu">Menu</string>
+
+    <string name="settings_title_open_cores_selection">Ganti core</string>
+    <string name="settings_description_open_cores_selection">Pilih core yang dipakai untuk setiap konsol</string>
+    <string name="settings_title_core_manager">Pengelola Core</string>
+    <string name="settings_description_core_manager">Unduh atau hapus core emulator</string>
+    <string name="settings_core_manager_info">Core adalah emulator yang menjalankan game Anda di Lemuroid. Unduh yang Anda perlukan lebih dulu agar bisa bermain tanpa internet, atau hapus yang tidak terpakai untuk menghemat ruang.</string>
+    <string name="settings_core_manager_download_all">Unduh semua core yang belum ada</string>
+    <string name="settings_core_manager_download">Unduh</string>
+    <string name="settings_core_manager_delete">Hapus</string>
+    <string name="settings_core_manager_dismiss">Tutup</string>
+    <string name="settings_core_manager_error">Operasi gagal: %1$s</string>
+    <string name="settings_core_manager_state_bundled">Sudah termasuk di aplikasi</string>
+    <string name="settings_core_manager_state_installed">Sudah diunduh</string>
+    <string name="settings_core_manager_state_missing">Belum diunduh</string>
+    <string name="settings_core_selection_ds_info">DeSmuME sudah usang dan akan dihapus pada salah satu pembaruan berikutnya. Simpan progres Anda di dalam game, lalu beralih ke melonDS. Simpanan dalam game akan dimuat otomatis di melonDS, tetapi save state hanya bisa dipakai pada core yang membuatnya.</string>
+
+    <string name="settings_title_display_bios_info">BIOS</string>
+    <string name="settings_description_display_bios_info">Tampilkan file BIOS yang terdeteksi dan didukung</string>
+    <string name="settings_bios_category_detected">Terdeteksi</string>
+    <string name="settings_bios_category_not_detected">Didukung</string>
+
+    <string name="settings_title_reset_settings">Reset pabrik</string>
+    <string name="settings_description_reset_settings">Kembalikan Lemuroid ke pengaturan pabrik</string>
+
+    <string name="settings_title_advanced_settings">Pengaturan lanjutan</string>
+    <string name="settings_description_advanced_settings">Tampilkan pengaturan lanjutan</string>
+    <string name="settings_title_low_latency_audio">Utamakan audio latensi rendah</string>
+    <string name="settings_description_low_latency_audio">Kurangi latensi audio di perangkat yang mendukung. Bisa menambah gangguan suara.</string>
+
+    <string name="settings_title_direct_game_load">Muat game langsung</string>
+    <string name="settings_description_direct_game_load">(Eksperimental) Kurangi waktu muat dan pemakaian cache pada konsol yang didukung.</string>
+
+    <string name="settings_title_enable_rumble">Getaran</string>
+    <string name="settings_description_enable_rumble">Aktifkan getaran pada game dan kontroler yang mendukung</string>
+
+    <string name="settings_title_enable_device_rumble">Getaran perangkat</string>
+    <string name="settings_description_enable_device_rumble">Getarkan perangkat bila tidak ada kontroler yang terhubung</string>
+
+    <string name="reset_settings_warning_message_title">Anda yakin?</string>
+    <string name="reset_settings_warning_message_description">Lemuroid akan dikembalikan ke pengaturan pabrik. Simpanan dan save state tetap aman.</string>
+
+    <string name="settings_title_save_sync">Simpanan cloud</string>
+    <string name="settings_description_save_sync">Cadangkan dan sinkronkan simpanan Anda ke cloud</string>
+    <string name="settings_save_sync_refresh">Sinkron manual</string>
+    <string name="settings_save_sync_refresh_description">Jalankan sinkronisasi manual sekarang.\n%1$s</string>
+    <string name="settings_save_sync_enable_auto">Sinkron otomatis</string>
+    <string name="settings_save_sync_enable_auto_description">Sinkronkan otomatis sebelum dan sesudah sesi bermain saat terhubung ke Wi-Fi</string>
+    <string name="settings_save_sync_configure">Atur %1$s</string>
+    <string name="settings_save_sync_include_saves">Sinkronkan simpanan dalam game</string>
+    <string name="settings_save_sync_include_saves_description">%1$s di perangkat</string>
+    <string name="settings_save_sync_include_states">Sinkronkan save state</string>
+    <string name="settings_save_sync_include_states_description">Lebih praktis, tetapi lebih berat dan kurang andal. Pilih core/konsol yang ingin disinkronkan</string>
+
+    <string name="game_context_menu_add_to_favorites">Tambah ke favorit</string>
+    <string name="game_context_menu_remove_from_favorites">Hapus dari favorit</string>
+    <string name="game_context_menu_resume">Lanjutkan</string>
+    <string name="game_context_menu_restart">Mulai ulang</string>
+    <string name="game_context_menu_create_shortcut">Pasang di layar utama</string>
+
+    <string name="game_context_menu_add_custom_name">Tambah nama kustom</string>
+    <string name="game_context_menu_remove_custom_name">Hapus nama kustom</string>
+    <string name="game_context_menu_add_custom_artwork">Tambah sampul kustom</string>
+    <string name="game_context_menu_remove_custom_artwork">Hapus sampul kustom</string>
+    <string name="game_context_menu_custom_name_dialog_title">Atur nama kustom</string>
+
+    <string name="home_notification_title">Aktifkan notifikasi</string>
+    <string name="home_notification_message">Lemuroid memakai notifikasi untuk memberi tahu saat game atau proses sedang berjalan di latar belakang.</string>
+    <string name="home_notification_action">Aktifkan</string>
+
+    <string name="home_microphone_title">Aktifkan mikrofon</string>
+    <string name="home_microphone_message">Game Nintendo DS bisa memakai mikrofon untuk beberapa fitur.</string>
+    <string name="home_microphone_action">Aktifkan</string>
+
+    <string name="home_empty_title">Pilih folder ROM</string>
+    <string name="home_empty_message">Lemuroid perlu memindai folder yang berisi file ROM.\nProses ini bisa memakan waktu beberapa menit.</string>
+    <string name="home_empty_action">Pilih folder</string>
+
+    <string name="home_notification_desmume_deprecated_title">DeSmuME akan dihentikan</string>
+    <string name="home_notification_desmume_deprecated_message">Simpan di dalam game, lalu beralih ke melonDS agar progres Anda aman. Save state tidak ikut pindah dan hanya bisa dipakai di DeSmuME.</string>
+    <string name="home_notification_desmume_deprecated_action">Beralih ke melonDS</string>
+
+    <string name="game_menu_save">Simpan</string>
+    <string name="game_menu_load">Muat</string>
+    <string name="game_menu_restart">Mulai ulang</string>
+    <string name="game_menu_quit">Keluar</string>
+    <string name="game_menu_settings">Pengaturan</string>
+    <string name="game_menu_state">Slot %1$s</string>
+    <string name="game_menu_change_disk_button">Ganti disk</string>
+    <string name="game_menu_edit_touch_controls">Ubah kontrol</string>
+    <string name="game_menu_mute_audio">Bisukan</string>
+    <string name="game_menu_fast_forward">Percepat</string>
+    <string name="game_menu_change_disk_disk">Disk %1$s</string>
+    <string name="game_menu_tilt_sensor">Sensor kemiringan</string>
+
+    <string name="game_loading_preparing_game">Menyiapkan game…</string>
+
+    <string name="game_toast_settings_button_using_gamepad">Gamepad terdeteksi. Buka menu pengaturan dengan %1$s.</string>
+    <string name="game_toast_load_state_failed">Save state ini tidak bisa dimuat</string>
+    <string name="game_toast_quick_save_loaded">Berhasil dimuat cepat</string>
+    <string name="game_toast_quick_save_saved">Berhasil disimpan cepat</string>
+
+    <string name="empty_view_default">Tidak ada item</string>
+
+    <string name="core_settings_title">Pengaturan core</string>
+    <string name="core_settings_category_preferences">Preferensi</string>
+    <string name="core_settings_category_controllers">Kontroler</string>
+    <string name="core_settings_controller">Kontroler %1$s</string>
+
+    <string name="game_menu_title">Menu game</string>
+
+    <string name="notification_channel_name">Semua notifikasi</string>
+    <string name="library_index_notification_title">Pemindaian ROM sedang berjalan</string>
+    <string name="library_index_notification_message">Ini bisa memakan waktu beberapa menit</string>
+
+    <string name="save_sync_notification_title">Sinkronisasi simpanan cloud sedang berjalan</string>
+    <string name="save_sync_notification_message">Ini bisa memakan waktu beberapa menit</string>
+    <string name="game_running_notification_title_alternative">Game sedang berjalan</string>
+    <string name="game_running_notification_message">Pastikan progres Anda sudah disimpan</string>
+
+    <string name="game_loader_error_gl_incompatible">Core ini memerlukan versi OpenGL ES yang tidak didukung perangkat Anda.</string>
+    <string name="game_loader_error_load_game">Terjadi masalah saat memuat game Anda. Pastikan ROM didukung Lemuroid, lalu pindai ulang game Anda.</string>
+    <string name="game_loader_error_save">Terjadi masalah pada file simpanan Anda. Jika berlanjut, coba matikan simpan otomatis.</string>
+    <string name="game_loader_error_unsupported_architecture">Core ini tidak didukung oleh perangkat Anda.</string>
+
+    <string name="game_loader_error_generic">Terjadi masalah. Coba langkah berikut:\n
+        \n\u2022 Matikan simpan otomatis lalu jalankan ulang game
+        \n\u2022 Buka pengaturan Android dan hapus cache aplikasi
+        \n\u2022 Buka pengaturan Lemuroid dan lakukan Reset pabrik
+        \n\nJika semuanya tidak berhasil, kemungkinan game/core ini tidak didukung oleh perangkat ini.
+    </string>
+
+    <string name="game_loader_error_missing_bios">Sepertinya BIOS yang diperlukan belum ada. Letakkan di folder ROM Anda lalu pindai ulang. File yang diperlukan: %1$s</string>
+
+    <string name="game_shortcut_error">Terjadi masalah saat memuat game Anda. Pastikan game ini masih ada di pustaka Anda.</string>
+
+    <string name="dialog_saf_not_found">Perangkat ini tidak mendukung pemilih file StorageAccessFramework. Salin file ROM yang belum dikompres secara manual ke %1$s lalu tekan Pindai ulang.</string>
+
+    <string name="system_grid_details">%1$s game</string>
+
+    <string name="tv_folder_picker_title">Pilih folder ROM</string>
+    <string name="tv_folder_picker_action_choose">Pilih</string>
+    <string name="tv_folder_picker_action_cancel">Batal</string>
+    <string name="tv_folder_storage_primary">Penyimpanan utama</string>
+    <string name="tv_folder_storage_secondary">Penyimpanan sekunder %1$s</string>
+    <string name="tv_folder_storage_title">Pilih penyimpanan</string>
+
+    <string name="tv_home_section_favorites">Favorit</string>
+    <string name="tv_home_section_recents">Terbaru</string>
+    <string name="tv_home_section_systems">Konsol</string>
+    <string name="tv_home_section_settings">Pengaturan</string>
+
+    <string name="gamepad_binding_update_title">Hubungkan \"RetroPad %1$s\"</string>
+    <string name="gamepad_binding_update_description">Tekan sebuah tombol pada \"%1$s\" Anda</string>
+    <string name="shortcut_binding_update_title">Hubungkan \"Pintasan %1$s\"</string>
+    <string name="shortcut_binding_update_description">Tekan tombol pertama, lalu kedua, untuk membuat kombinasi pada \"%1$s\" Anda</string>
+
+    <string name="tv_search_results">Game</string>
+    <string name="tv_game_message_missing_gamepad">Gamepad diperlukan untuk bermain. Silakan sambungkan satu.</string>
+
+    <string name="game_edit_touch_controls_error_not_visible">Lepas gamepad Anda untuk mengubah kontrol sentuh</string>
+
+    <string name="game_interactory_busy">Tunggu proses yang sedang berjalan selesai</string>
+    <string name="external_launcher_missing_app">%1$s diperlukan untuk memainkan game ini. Membuka halaman unduhannya.</string>
+    <string name="external_launcher_cannot_open">%1$s tidak bisa membuka game ini.</string>
+    <string name="game_interactor_notification_permission_required">Aktifkan notifikasi dari Beranda untuk melanjutkan</string>
+
+    <string name="game_process_another_game_running">Tutup game yang sedang berjalan sebelum memulai game lain</string>
+
+    <string name="mobile_settings_help">Bantuan</string>
+    <string name="mobile_settings_support">Dukungan</string>
+    <string name="lemuroid_help_content"><![CDATA[
+        <b>&#8226;Bagaimana cara memakai Lemuroid?</b><br/>
+        Salin semua file ROM Anda ke sebuah folder di perangkat, lalu pilih folder itu di Lemuroid. Folder ini boleh berisi subfolder. Setelah pemindaian selesai, game Anda akan muncul.<br/><br/>
+        <b>&#8226;Mengapa game saya tidak terdeteksi?</b><br/>
+        Jika game Anda terkompres, coba ekstrak dulu. Jika belum berhasil, letakkan ROM di folder terpisah untuk setiap konsol dengan nama berikut: $SYSTEMS.
+    ]]></string>
+
+    <string name="lemuroid_crash_disclamer">Core Libretro sepertinya mengalami masalah tak terduga. Jika terus berulang, coba langkah berikut:\n
+        \n\u2022 Matikan simpan otomatis lalu jalankan ulang game
+        \n\u2022 Buka pengaturan Android dan hapus cache aplikasi
+        \n\u2022 Buka pengaturan Lemuroid dan lakukan Reset pabrik
+        \n\n Jika semuanya tidak berhasil, kemungkinan game/core ini tidak didukung oleh perangkat ini.
+    </string>
+
+    <string name="error_message_incompatible_state">Save state ini tidak kompatibel dengan versi core saat ini. Muat simpanan dalam game terbaru atau pakai Lemuroid versi sebelumnya.</string>
+
+    <string name="shader_filter_names_auto">Otomatis</string>
+    <string name="shader_filter_names_sharp">Tajam</string>
+    <string name="shader_filter_names_smooth">Halus</string>
+    <string name="shader_filter_names_crt">CRT</string>
+    <string name="shader_filter_names_lcd">LCD</string>
+
+    <string name="viewport_alignment_names_top">Atas</string>
+    <string name="viewport_alignment_names_center">Tengah</string>
+    <string name="viewport_alignment_names_bottom">Bawah</string>
+
+    <string name="haptic_feedback_mode_names_none">Tidak ada</string>
+    <string name="haptic_feedback_mode_names_press">Saat ditekan</string>
+    <string name="haptic_feedback_mode_names_press_release">Saat ditekan &amp; dilepas</string>
+
+    <string name="tilt_configuration_disabled">Nonaktif</string>
+    <string name="tilt_configuration_cross">DPAD</string>
+    <string name="tilt_configuration_analog_left">Analog kiri</string>
+    <string name="tilt_configuration_analog_right">Analog kanan</string>
+    <string name="tilt_configuration_buttons_l_r">L - R</string>
+    <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
+    <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
+
+</resources>

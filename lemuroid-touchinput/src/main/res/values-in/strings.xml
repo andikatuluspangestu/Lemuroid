@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="touch_customize_button_done">Selesai</string>
+    <string name="touch_customize_button_reset">Atur ulang</string>
+    <string name="touch_customize_info">Seret dan cubit kontrol untuk mengubah posisi dan ukuran</string>
+</resources>
