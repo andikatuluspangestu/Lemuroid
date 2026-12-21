@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.swordfish.lemuroid.lib.library.covers.LibretroThumbnails
 import java.io.Serializable
 
 @Entity(
@@ -54,7 +55,10 @@ data class Game(
 ) : Serializable {
 
     fun displayName(): String = customName ?: title
-    fun displayCoverUrl(): String? = customCoverUri ?: coverFrontUrl
+    fun displayCoverUrl(): String? = customCoverUri ?: remoteCoverUrl()
+
+    /** The remote cover URL, also for games indexed when covers were hosted elsewhere. */
+    fun remoteCoverUrl(): String? = coverFrontUrl?.let { LibretroThumbnails.normalize(it) }
 
     companion object {
         val DIFF_CALLBACK =

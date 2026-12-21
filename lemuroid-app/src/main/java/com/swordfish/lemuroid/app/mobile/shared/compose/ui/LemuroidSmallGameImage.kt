@@ -40,6 +40,7 @@ fun LemuroidSmallGameImage(
                 .fillMaxWidth()
                 .aspectRatio(1.0f)
                 .background(MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)),
+        placeholder = fallbackPainter,
         fallback = fallbackPainter,
         error = fallbackPainter,
         contentScale = ContentScale.Crop,
