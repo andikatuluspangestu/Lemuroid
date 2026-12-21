@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Startside</string>
     <string name="title_search">Søg</string>
-    <string name="title_systems">Systemer</string>
     <string name="title_games">Spil</string>
     <string name="title_settings">Indstillinger</string>
     <string name="recent">For nylig</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">홈</string>
     <string name="title_search">검색</string>
-    <string name="title_systems">시스템</string>
     <string name="title_games">게임</string>
     <string name="title_settings">설정</string>
     <string name="recent">최근 실행</string>

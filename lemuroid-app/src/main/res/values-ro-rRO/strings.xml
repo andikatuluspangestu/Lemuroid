@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Acasă</string>
     <string name="title_search">Caută</string>
-    <string name="title_systems">Sisteme</string>
     <string name="title_games">Jocuri</string>
     <string name="title_settings">Setări</string>
     <string name="recent">Recente</string>

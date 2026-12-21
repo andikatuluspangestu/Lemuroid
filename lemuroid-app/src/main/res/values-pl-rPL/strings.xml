@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Start</string>
     <string name="title_search">Szukaj</string>
-    <string name="title_systems">Konsole</string>
     <string name="title_games">Gry</string>
     <string name="title_settings">Ustawienia</string>
     <string name="recent">Ostatnie</string>

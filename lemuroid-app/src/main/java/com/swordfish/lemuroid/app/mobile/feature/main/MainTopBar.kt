@@ -89,6 +89,8 @@ fun LemuroidTopAppBar(
                     mainUIState = mainUIState,
                     onUpdateQueryString = onUpdateQueryString,
                 )
+            } else if (route == MainRoute.HOME) {
+                Text(text = stringResource(R.string.lemuroid_name))
             } else {
                 Text(text = stringResource(route.titleId))
             }

@@ -13,6 +13,9 @@ import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.common.coroutines.combine
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.MetaSystemID
+import com.swordfish.lemuroid.lib.library.metaSystemID
 import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -38,6 +41,7 @@ class HomeViewModel(
 ) : ViewModel() {
     companion object {
         const val CAROUSEL_MAX_ITEMS = 10
+        const val SYSTEM_MAX_ITEMS = 12
         const val DEBOUNCE_TIME = 100L
     }
 
@@ -51,10 +55,16 @@ class HomeViewModel(
         }
     }
 
+    data class SystemSection(
+        val metaSystem: MetaSystemID,
+        val count: Int,
+        val games: List<Game>,
+    )
+
     data class UIState(
         val favoritesGames: List<Game> = emptyList(),
         val recentGames: List<Game> = emptyList(),
-        val discoveryGames: List<Game> = emptyList(),
+        val systemSections: List<SystemSection> = emptyList(),
         val indexInProgress: Boolean = true,
         val showNoNotificationPermissionCard: Boolean = false,
         val showNoMicrophonePermissionCard: Boolean = false,
@@ -106,18 +116,18 @@ class HomeViewModel(
     private fun buildViewState(
         favoritesGames: List<Game>,
         recentGames: List<Game>,
-        discoveryGames: List<Game>,
+        systemSections: List<SystemSection>,
         indexInProgress: Boolean,
         notificationsPermissionEnabled: Boolean,
         showMicrophoneCard: Boolean,
         showDesmumeWarning: Boolean,
     ): UIState {
-        val noGames = recentGames.isEmpty() && favoritesGames.isEmpty() && discoveryGames.isEmpty()
+        val noGames = recentGames.isEmpty() && favoritesGames.isEmpty() && systemSections.isEmpty()
 
         return UIState(
             favoritesGames = favoritesGames,
             recentGames = recentGames,
-            discoveryGames = discoveryGames,
+            systemSections = systemSections,
             indexInProgress = indexInProgress,
             showNoNotificationPermissionCard = !notificationsPermissionEnabled,
             showNoMicrophonePermissionCard = showMicrophoneCard,
@@ -132,7 +142,7 @@ class HomeViewModel(
                 combine(
                     favoritesGames(retrogradeDb),
                     recentGames(retrogradeDb),
-                    discoveryGames(retrogradeDb),
+                    systemSections(retrogradeDb),
                     indexingInProgress(appContext),
                     notificationsPermissionEnabledState,
                     microphoneNotification(retrogradeDb),
@@ -150,11 +160,33 @@ class HomeViewModel(
     private fun indexingInProgress(appContext: Context) =
         PendingOperationsMonitor(appContext).anyLibraryOperationInProgress()
 
-    private fun discoveryGames(retrogradeDb: RetrogradeDatabase) =
-        retrogradeDb.gameDao().selectFirstNotPlayed(CAROUSEL_MAX_ITEMS)
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun systemSections(retrogradeDb: RetrogradeDatabase): Flow<List<SystemSection>> {
+        return retrogradeDb.gameDao().selectSystemsWithCount()
+            .map { counts ->
+                counts.filter { it.count > 0 }
+                    .groupBy { GameSystem.findById(it.systemId).metaSystemID() }
+                    .map { (meta, items) -> meta to items.sumOf { it.count } }
+                    .sortedBy { (meta, _) -> meta.ordinal }
+            }
+            .distinctUntilChanged()
+            .flatMapLatest { systems ->
+                if (systems.isEmpty()) {
+                    flowOf(emptyList())
+                } else {
+                    combine(
+                        systems.map { (meta, count) ->
+                            retrogradeDb.gameDao()
+                                .selectFirstBySystems(meta.systemIDs.map { it.dbname }, SYSTEM_MAX_ITEMS)
+                                .map { games -> SystemSection(meta, count, games) }
+                        },
+                    ) { it.toList() }
+                }
+            }
+    }
 
     private fun recentGames(retrogradeDb: RetrogradeDatabase) =
-        retrogradeDb.gameDao().selectFirstUnfavoriteRecents(CAROUSEL_MAX_ITEMS)
+        retrogradeDb.gameDao().selectFirstRecents(CAROUSEL_MAX_ITEMS)
 
     private fun favoritesGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb.gameDao().selectFirstFavorites(CAROUSEL_MAX_ITEMS)

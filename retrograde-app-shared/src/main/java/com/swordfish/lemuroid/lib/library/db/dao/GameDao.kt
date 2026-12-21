@@ -49,6 +49,18 @@ interface GameDao {
     )
     fun selectFirstUnfavoriteRecents(limit: Int): Flow<List<Game>>
 
+    @Query("SELECT * FROM games WHERE lastPlayedAt IS NOT NULL ORDER BY lastPlayedAt DESC LIMIT :limit")
+    fun selectFirstRecents(limit: Int): Flow<List<Game>>
+
+    @Query(
+        "SELECT * FROM games WHERE systemId IN (:systemIds) " +
+            "ORDER BY COALESCE(customName, title) ASC, id DESC LIMIT :limit",
+    )
+    fun selectFirstBySystems(
+        systemIds: List<String>,
+        limit: Int,
+    ): Flow<List<Game>>
+
     @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY lastPlayedAt DESC LIMIT :limit")
     fun selectFirstFavoritesRecents(limit: Int): Flow<List<Game>>
 

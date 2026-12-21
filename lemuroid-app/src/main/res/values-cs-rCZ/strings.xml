@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Domovská stránka</string>
     <string name="title_search">Hledat</string>
-    <string name="title_systems">Systémy</string>
     <string name="title_games">Hry</string>
     <string name="title_settings">Nastavení</string>
     <string name="recent">Nedávné</string>

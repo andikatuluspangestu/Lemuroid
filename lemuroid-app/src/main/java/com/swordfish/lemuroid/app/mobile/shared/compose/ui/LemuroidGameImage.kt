@@ -17,6 +17,8 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 fun LemuroidGameImage(
     modifier: Modifier = Modifier,
     game: Game,
+    // Null lets the caller size the image freely (portrait cards crop the cover to fill).
+    aspectRatio: Float? = 1.0f,
 ) {
     val fallbackDrawable =
         remember(game) {
@@ -32,9 +34,12 @@ fun LemuroidGameImage(
                 .build(),
         contentDescription = game.displayName(),
         modifier =
-            modifier
-                .fillMaxWidth()
-                .aspectRatio(1.0f),
+            if (aspectRatio != null) {
+                modifier.fillMaxWidth().aspectRatio(aspectRatio)
+            } else {
+                modifier
+            },
+        placeholder = fallbackPainter,
         fallback = fallbackPainter,
         error = fallbackPainter,
         contentScale = ContentScale.Crop,

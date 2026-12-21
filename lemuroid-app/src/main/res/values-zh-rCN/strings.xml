@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">首页</string>
     <string name="title_search">搜索</string>
-    <string name="title_systems">系统</string>
     <string name="title_games">游戏</string>
     <string name="title_settings">设置</string>
     <string name="recent">最近</string>

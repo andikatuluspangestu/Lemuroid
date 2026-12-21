@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Hem</string>
     <string name="title_search">Sök</string>
-    <string name="title_systems">System</string>
     <string name="title_games">Spel</string>
     <string name="title_settings">Inställningar</string>
     <string name="recent">Senast använda</string>

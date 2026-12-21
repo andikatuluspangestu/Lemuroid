@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Почетак</string>
     <string name="title_search">Претрага</string>
-    <string name="title_systems">Системи</string>
     <string name="title_games">Игре</string>
     <string name="title_settings">Подешавања</string>
     <string name="recent">Скорашње</string>

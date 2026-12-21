@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">الرئيسية</string>
     <string name="title_search">بحث</string>
-    <string name="title_systems">الأنظمة</string>
     <string name="title_games">الألعاب</string>
     <string name="title_settings">الإعدادات</string>
     <string name="recent">الحديثة</string>

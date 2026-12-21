@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Inici</string>
     <string name="title_search">Cerca</string>
-    <string name="title_systems">Sistemes</string>
     <string name="title_games">Jocs</string>
     <string name="title_settings">Configuració</string>
     <string name="recent">Recents</string>

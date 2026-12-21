@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">מסך הבית</string>
     <string name="title_search">חיפוש</string>
-    <string name="title_systems">קונסולות</string>
     <string name="title_games">משחקים</string>
     <string name="title_settings">הגדרות</string>
     <string name="recent">אחרונים</string>

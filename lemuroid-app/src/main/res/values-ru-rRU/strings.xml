@@ -2,7 +2,6 @@
 <resources>
     <string name="title_home">Главная</string>
     <string name="title_search">Поиск</string>
-    <string name="title_systems">Системы</string>
     <string name="title_games">Игры</string>
     <string name="title_settings">Настройки</string>
     <string name="recent">Недавние</string>

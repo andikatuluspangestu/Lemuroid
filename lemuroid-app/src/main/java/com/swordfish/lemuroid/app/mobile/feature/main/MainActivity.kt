@@ -10,7 +10,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -38,6 +45,8 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSetti
 import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
+import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsScreen
@@ -45,8 +54,6 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsViewMo
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.savesync.SaveSyncSettingsScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.savesync.SaveSyncSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsScreen
@@ -63,6 +70,7 @@ import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.ext.feature.review.ReviewManager
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
 import com.swordfish.lemuroid.lib.bios.BiosManager
+import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.injection.PerActivity
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
@@ -70,7 +78,6 @@ import com.swordfish.lemuroid.lib.library.MetaSystemID
 import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
-import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -101,15 +108,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
     lateinit var coresSelection: CoresSelection
 
     @Inject
+    lateinit var coreUpdater: CoreUpdater
+
+    @Inject
     lateinit var settingsInteractor: SettingsInteractor
 
     @Inject
     lateinit var inputDeviceManager: InputDeviceManager
 
     private val reviewManager = ReviewManager()
-    @Inject
-    lateinit var coreUpdater: CoreUpdater
-
 
     private val mainViewModel: MainViewModel by viewModels {
         MainViewModel.Factory(applicationContext, saveSyncManager)
@@ -189,6 +196,19 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     )
                 },
                 bottomBar = { MainNavigationBar(currentRoute, navController) },
+                floatingActionButton = {
+                    if (currentRoute == MainRoute.HOME) {
+                        FloatingActionButton(
+                            onClick = { navController.navigateToRoute(MainRoute.SEARCH) },
+                            shape = RoundedCornerShape(20.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = stringResource(R.string.title_search),
+                            )
+                        }
+                    }
+                },
             ) { padding ->
                 NavHost(
                     modifier = Modifier.fillMaxSize(),
@@ -210,6 +230,7 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                             onGameClick = onGameClick,
                             onGameLongClick = onGameLongClick,
                             onOpenCoreSelection = { navController.navigateToRoute(MainRoute.SETTINGS_CORES_SELECTION) },
+                            onOpenSystem = { navController.navigate("systems/${it.name}") },
                         )
                     }
                     composable(MainRoute.FAVORITES) {
@@ -324,6 +345,15 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                 ),
                         )
                     }
+                    composable(MainRoute.SETTINGS_CORE_MANAGER) {
+                        CoreManagerScreen(
+                            modifier = Modifier.padding(padding),
+                            viewModel =
+                                viewModel(
+                                    factory = CoreManagerViewModel.Factory(applicationContext, coreUpdater),
+                                ),
+                        )
+                    }
                     composable(MainRoute.SETTINGS_INPUT_DEVICES) {
                         InputDevicesSettingsScreen(
                             modifier = Modifier.padding(padding),
@@ -345,15 +375,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                                     factory =
                                         SaveSyncSettingsViewModel.Factory(
                                             application,
-                    composable(MainRoute.SETTINGS_CORE_MANAGER) {
-                        CoreManagerScreen(
-                            modifier = Modifier.padding(padding),
-                            viewModel =
-                                viewModel(
-                                    factory = CoreManagerViewModel.Factory(applicationContext, coreUpdater),
-                                ),
-                        )
-                    }
                                             saveSyncManager,
                                         ),
                                 ),
