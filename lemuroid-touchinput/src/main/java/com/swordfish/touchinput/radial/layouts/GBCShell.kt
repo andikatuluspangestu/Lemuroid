@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -33,73 +34,150 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
+import com.swordfish.touchinput.radial.settings.TouchControllerID
 import gg.padkit.PadKitScope
 import gg.padkit.controls.ControlButton
 import gg.padkit.controls.ControlCross
 import gg.padkit.ids.Id
 import kotlin.math.hypot
 
+/** Paint of a handheld shell: body, screen surround, buttons and speaker. */
+class ShellSkin(
+    val bodyLight: Color,
+    val bodyBase: Color,
+    val bodyEdge: Color,
+    /** Plate around the screen. Null means the screen sits directly in the body. */
+    val screenSurround: Color?,
+    val plastic: Color,
+    val plasticPressed: Color,
+    val plasticHighlight: Color,
+    val faceButton: Color,
+    val faceButtonPressed: Color,
+    val faceButtonHighlight: Color,
+    val faceButtonLabel: Color,
+    val pill: Color,
+    val pillPressed: Color,
+    val printed: Color,
+    val speakerDots: Boolean,
+    val speakerColor: Color,
+)
+
 /**
- * Portrait "device" layout for the Game Boy Color: a yellow shell with the screen bezel on top and
- * the controls placed like on the real handheld. Positions are fractions of the screen so the
- * artwork keeps its proportions on any phone.
+ * Portrait "device" layouts for the Game Boy family: a handheld body with the screen on top and the
+ * controls placed like on the real console. Positions are fractions of the screen so the artwork
+ * keeps its proportions on any phone.
  */
 object GbcShell {
-    /** Bottom edge of the screen bezel, as a fraction of the screen height. */
+    /** Bottom edge of the screen, as a fraction of the screen height. */
     const val SCREEN_BOTTOM_FRACTION = 0.53f
 
-    private val bodyLight = Color(0xFFF7CE3A)
-    private val bodyBase = Color(0xFFF0BF18)
-    private val bodyEdge = Color(0xFFC99A0A)
-    internal val plastic = Color(0xFF2B2B2B)
-    internal val plasticPressed = Color(0xFF151515)
-    internal val plasticHighlight = Color(0xFF4A4A4A)
-    internal val printed = Color(0xFF6B5000)
+    val Gbc =
+        ShellSkin(
+            bodyLight = Color(0xFFF7CE3A),
+            bodyBase = Color(0xFFF0BF18),
+            bodyEdge = Color(0xFFC99A0A),
+            screenSurround = null,
+            plastic = Color(0xFF2B2B2B),
+            plasticPressed = Color(0xFF151515),
+            plasticHighlight = Color(0xFF4A4A4A),
+            faceButton = Color(0xFF2B2B2B),
+            faceButtonPressed = Color(0xFF151515),
+            faceButtonHighlight = Color(0xFF4A4A4A),
+            faceButtonLabel = Color(0xFF6A6A6A),
+            pill = Color(0xFF2B2B2B),
+            pillPressed = Color(0xFF151515),
+            printed = Color(0xFF6B5000),
+            speakerDots = true,
+            speakerColor = Color(0xCC1B1500),
+        )
 
-    internal fun bodyBrush(height: Float) = Brush.verticalGradient(listOf(bodyLight, bodyBase), 0f, height)
+    val Gb =
+        ShellSkin(
+            bodyLight = Color(0xFFD3CFC8),
+            bodyBase = Color(0xFFC3BFB7),
+            bodyEdge = Color(0xFF8E8A83),
+            screenSurround = Color(0xFF5E5D69),
+            plastic = Color(0xFF202020),
+            plasticPressed = Color(0xFF0E0E0E),
+            plasticHighlight = Color(0xFF454545),
+            faceButton = Color(0xFFA32552),
+            faceButtonPressed = Color(0xFF741A3A),
+            faceButtonHighlight = Color(0xFFC24A74),
+            faceButtonLabel = Color(0xFFE9C3D1),
+            pill = Color(0xFF7D7A82),
+            pillPressed = Color(0xFF55535A),
+            printed = Color(0xFF45455A),
+            speakerDots = false,
+            speakerColor = Color(0xFF8E8A83),
+        )
 
-    internal val edge = bodyEdge
+    fun skinFor(id: TouchControllerID): ShellSkin? =
+        when (id) {
+            TouchControllerID.GBC -> Gbc
+            TouchControllerID.GB -> Gb
+            else -> null
+        }
 }
 
 /** The painted shell. [screenRect] is the game viewport in this composable's own coordinates. */
 @Composable
 fun GbcShellFrame(
     screenRect: Rect?,
+    skin: ShellSkin,
     modifier: Modifier = Modifier,
 ) {
     Canvas(modifier = modifier.fillMaxSize()) {
         val bezelRadius = 28.dp.toPx()
+        val surroundWidth = if (skin.screenSurround != null) 16.dp.toPx() else 0f
+        val outer = screenRect?.inflate(surroundWidth)
+        val outerRadius = bezelRadius + surroundWidth * 0.6f
+
         val body =
             Path().apply {
                 fillType = PathFillType.EvenOdd
                 addRect(Rect(Offset.Zero, size))
-                if (screenRect != null) addRoundRect(RoundRect(screenRect, CornerRadius(bezelRadius)))
+                if (outer != null) addRoundRect(RoundRect(outer, CornerRadius(outerRadius)))
             }
-        drawPath(body, GbcShell.bodyBrush(size.height))
+        drawPath(body, Brush.verticalGradient(listOf(skin.bodyLight, skin.bodyBase), 0f, size.height))
 
-        if (screenRect != null) {
+        if (outer != null && screenRect != null) {
             drawRoundRect(
-                color = GbcShell.edge,
-                topLeft = screenRect.topLeft,
-                size = screenRect.size,
-                cornerRadius = CornerRadius(bezelRadius),
+                color = skin.bodyEdge,
+                topLeft = outer.topLeft,
+                size = outer.size,
+                cornerRadius = CornerRadius(outerRadius),
                 style = Stroke(width = 3.dp.toPx()),
             )
+            if (skin.screenSurround != null) {
+                val plate =
+                    Path().apply {
+                        fillType = PathFillType.EvenOdd
+                        addRoundRect(RoundRect(outer, CornerRadius(outerRadius)))
+                        addRoundRect(RoundRect(screenRect, CornerRadius(bezelRadius)))
+                    }
+                drawPath(plate, skin.screenSurround)
+            }
             // Faint lighter panel behind the controls, like the molded plate on the real shell.
             drawRect(
                 color = Color.White.copy(alpha = 0.07f),
-                topLeft = Offset(size.width * 0.14f, screenRect.bottom + 12.dp.toPx()),
-                size = Size(size.width * 0.72f, size.height - screenRect.bottom - 12.dp.toPx()),
+                topLeft = Offset(size.width * 0.14f, outer.bottom + 12.dp.toPx()),
+                size = Size(size.width * 0.72f, size.height - outer.bottom - 12.dp.toPx()),
             )
         }
 
-        drawSpeaker(center = Offset(size.width * 0.87f, size.height * 0.925f), radius = size.width * 0.095f)
+        val speakerCenter = Offset(size.width * 0.855f, size.height * 0.925f)
+        if (skin.speakerDots) {
+            drawSpeakerDots(speakerCenter, size.width * 0.095f, skin.speakerColor)
+        } else {
+            drawSpeakerGrooves(speakerCenter, size.width * 0.065f, skin.speakerColor)
+        }
     }
 }
 
-private fun DrawScope.drawSpeaker(
+private fun DrawScope.drawSpeakerDots(
     center: Offset,
     radius: Float,
+    color: Color,
 ) {
     val step = radius / 3.4f
     val dot = step * 0.32f
@@ -109,16 +187,39 @@ private fun DrawScope.drawSpeaker(
                 val x = col * step + if (row % 2 != 0) step / 2f else 0f
                 val y = row * step
                 if (hypot(x, y) <= radius) {
-                    drawCircle(Color(0xCC1B1500), radius = dot, center = Offset(center.x + x, center.y + y))
+                    drawCircle(color, radius = dot, center = Offset(center.x + x, center.y + y))
                 }
             }
         }
     }
 }
 
+private fun DrawScope.drawSpeakerGrooves(
+    center: Offset,
+    radius: Float,
+    color: Color,
+) {
+    val gap = 9.dp.toPx()
+    rotate(degrees = -30f, pivot = center) {
+        for (i in -3..2) {
+            val y = center.y + (i + 0.5f) * gap
+            drawLine(
+                color = color,
+                start = Offset(center.x - radius, y),
+                end = Offset(center.x + radius, y),
+                strokeWidth = 4.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+        }
+    }
+}
+
 /** D-pad, A, B, Select, Start and Menu, laid out over the shell. */
 @Composable
-fun PadKitScope.GbcShellControls(modifier: Modifier = Modifier) {
+fun PadKitScope.GbcShellControls(
+    skin: ShellSkin,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val w = maxWidth
         val h = maxHeight
@@ -136,37 +237,37 @@ fun PadKitScope.GbcShellControls(modifier: Modifier = Modifier) {
             id = Id.DiscreteDirection(ComposeTouchLayouts.MOTION_SOURCE_DPAD),
             allowDiagonals = true,
             background = { },
-            foreground = { GbcCross(it) },
+            foreground = { ShellCross(it, skin) },
         )
 
         val round = w * 0.21f
         ShellButton(
             modifier = Modifier.centeredAt(0.858f, 0.706f, round, round),
             id = Id.Key(KeyEvent.KEYCODE_BUTTON_A),
-        ) { GbcRoundButton(it, "A") }
+        ) { ShellRoundButton(it, "A", skin) }
         ShellButton(
             modifier = Modifier.centeredAt(0.6875f, 0.795f, round, round),
             id = Id.Key(KeyEvent.KEYCODE_BUTTON_B),
-        ) { GbcRoundButton(it, "B") }
+        ) { ShellRoundButton(it, "B", skin) }
 
         val hit = w * 0.2f
         val hitHeight = 52.dp
         ShellButton(
             modifier = Modifier.centeredAt(0.167f, 0.919f, hit, hitHeight),
             id = Id.Key(KeyEvent.KEYCODE_BUTTON_MODE),
-        ) { GbcMenuButton(it) }
+        ) { ShellMenuButton(it, skin) }
         ShellButton(
             modifier = Modifier.centeredAt(0.393f, 0.919f, hit, hitHeight),
             id = Id.Key(KeyEvent.KEYCODE_BUTTON_SELECT),
-        ) { GbcPill(it) }
+        ) { ShellPill(it, skin) }
         ShellButton(
             modifier = Modifier.centeredAt(0.608f, 0.919f, hit, hitHeight),
             id = Id.Key(KeyEvent.KEYCODE_BUTTON_START),
-        ) { GbcPill(it) }
+        ) { ShellPill(it, skin) }
 
-        ShellLabel("MENU", Modifier.centeredAt(0.167f, 0.9535f, hit, 16.dp))
-        ShellLabel("SELECT", Modifier.centeredAt(0.393f, 0.9535f, hit, 16.dp))
-        ShellLabel("START", Modifier.centeredAt(0.608f, 0.9535f, hit, 16.dp))
+        ShellLabel("MENU", skin, Modifier.centeredAt(0.167f, 0.9535f, hit, 16.dp))
+        ShellLabel("SELECT", skin, Modifier.centeredAt(0.393f, 0.9535f, hit, 16.dp))
+        ShellLabel("START", skin, Modifier.centeredAt(0.608f, 0.9535f, hit, 16.dp))
     }
 }
 
@@ -187,13 +288,14 @@ private fun PadKitScope.ShellButton(
 @Composable
 private fun ShellLabel(
     text: String,
+    skin: ShellSkin,
     modifier: Modifier,
 ) {
     // The printed labels repeat what the buttons already announce, so they stay out of accessibility.
     Box(modifier = modifier.clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
         Text(
             text = text,
-            color = GbcShell.printed,
+            color = skin.printed,
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
@@ -203,9 +305,10 @@ private fun ShellLabel(
 }
 
 @Composable
-private fun GbcRoundButton(
+private fun ShellRoundButton(
     pressed: State<Boolean>,
     label: String,
+    skin: ShellSkin,
 ) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -217,9 +320,9 @@ private fun GbcRoundButton(
                     brush =
                         Brush.verticalGradient(
                             if (pressed.value) {
-                                listOf(GbcShell.plasticPressed, GbcShell.plastic)
+                                listOf(skin.faceButtonPressed, skin.faceButton)
                             } else {
-                                listOf(GbcShell.plasticHighlight, GbcShell.plastic)
+                                listOf(skin.faceButtonHighlight, skin.faceButton)
                             },
                         ),
                     radius = r,
@@ -228,7 +331,7 @@ private fun GbcRoundButton(
         }
         Text(
             text = label,
-            color = Color(0xFF6A6A6A),
+            color = skin.faceButtonLabel,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -236,13 +339,16 @@ private fun GbcRoundButton(
 }
 
 @Composable
-private fun GbcPill(pressed: State<Boolean>) {
+private fun ShellPill(
+    pressed: State<Boolean>,
+    skin: ShellSkin,
+) {
     Canvas(modifier = Modifier.fillMaxSize()) {
         val pillW = size.width * 0.62f
         val pillH = 26.dp.toPx()
         val topLeft = Offset((size.width - pillW) / 2f, (size.height - pillH) / 2f)
         drawRoundRect(
-            color = if (pressed.value) GbcShell.plasticPressed else GbcShell.plastic,
+            color = if (pressed.value) skin.pillPressed else skin.pill,
             topLeft = topLeft + Offset(0f, if (pressed.value) 1.dp.toPx() else 0f),
             size = Size(pillW, pillH),
             cornerRadius = CornerRadius(pillH / 2f),
@@ -251,17 +357,23 @@ private fun GbcPill(pressed: State<Boolean>) {
 }
 
 @Composable
-private fun GbcMenuButton(pressed: State<Boolean>) {
+private fun ShellMenuButton(
+    pressed: State<Boolean>,
+    skin: ShellSkin,
+) {
     Canvas(modifier = Modifier.fillMaxSize()) {
         val r = 15.dp.toPx()
-        drawCircle(if (pressed.value) GbcShell.plasticPressed else GbcShell.plastic, radius = r)
-        drawCircle(Color(0xFF6A6A6A), radius = r * 0.42f, style = Stroke(width = 2.dp.toPx()))
-        drawCircle(Color(0xFF6A6A6A), radius = r * 0.12f)
+        drawCircle(if (pressed.value) skin.plasticPressed else skin.plastic, radius = r)
+        drawCircle(Color(0xFF8A8A8A), radius = r * 0.42f, style = Stroke(width = 2.dp.toPx()))
+        drawCircle(Color(0xFF8A8A8A), radius = r * 0.12f)
     }
 }
 
 @Composable
-private fun GbcCross(direction: State<Offset>) {
+private fun ShellCross(
+    direction: State<Offset>,
+    skin: ShellSkin,
+) {
     Canvas(modifier = Modifier.fillMaxSize()) {
         val d = direction.value
         val left = d.x < -0.35f
@@ -277,14 +389,15 @@ private fun GbcCross(direction: State<Offset>) {
         val barH = Path().apply { addRoundRect(RoundRect(horizontal, radius)) }
         val barV = Path().apply { addRoundRect(RoundRect(vertical, radius)) }
         val shape = Path.combine(PathOperation.Union, barH, barV)
-        drawPath(shape, GbcShell.plastic)
-        drawPath(shape, GbcShell.plasticHighlight, style = Stroke(width = 1.5.dp.toPx()))
+        drawPath(shape, skin.plastic)
+        drawPath(shape, skin.plasticHighlight, style = Stroke(width = 1.5.dp.toPx()))
 
         val c = Offset(size.width / 2f, size.height / 2f)
         val reach = size.minDimension / 2f
         val tri = arm * 0.3f
         val arrow = Color(0xFF555555)
         val lit = Color(0xFF8A8A8A)
+
         fun arrowAt(
             dx: Float,
             dy: Float,

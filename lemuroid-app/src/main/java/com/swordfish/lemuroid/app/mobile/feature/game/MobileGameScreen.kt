@@ -56,10 +56,10 @@ import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
+import com.swordfish.touchinput.radial.layouts.GbcShell
 import com.swordfish.touchinput.radial.layouts.GbcShellControls
 import com.swordfish.touchinput.radial.layouts.GbcShellFrame
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
-import com.swordfish.touchinput.radial.settings.TouchControllerID
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
 import com.swordfish.touchinput.radial.ui.GlassSurface
 import com.swordfish.touchinput.radial.ui.LemuroidButtonPressFeedback
@@ -151,10 +151,11 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                 gameView.viewport = viewport
             }
 
+            val shellSkin = currentControllerConfig?.touchControllerID?.let { GbcShell.skinFor(it) }
             val gbcShellActive =
                 !isLandscape &&
                     touchControllerSettings != null &&
-                    currentControllerConfig?.touchControllerID == TouchControllerID.GBC &&
+                    shellSkin != null &&
                     touchControlsVisibleState.value
 
             ConstraintLayout(
@@ -164,6 +165,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         isLandscape,
                         currentControllerConfig?.allowTouchOverlay ?: true,
                         gbcShellActive,
+                        if (shellSkin?.screenSurround != null) 22.dp else 6.dp,
                     ),
             ) {
                 Box(
@@ -183,6 +185,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                     CompositionLocalProvider(LocalLemuroidPadTheme provides LemuroidPadTheme()) {
                         if (gbcShellActive) {
                             GbcShellFrame(
+                                skin = shellSkin!!,
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
                                 screenRect =
                                     if (fullPos != null && viewPos != null) {
@@ -192,6 +195,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                                     },
                             )
                             GbcShellControls(
+                                skin = shellSkin!!,
                                 modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GBC_SHELL),
                             )
                         } else if (!isLandscape) {

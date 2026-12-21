@@ -20,16 +20,17 @@ object GameScreenLayout {
         isLandscape: Boolean,
         allowTouchOverlay: Boolean,
         gbcShell: Boolean = false,
+        shellInset: androidx.compose.ui.unit.Dp = 6.dp,
     ): ConstraintSet {
         return when {
-            gbcShell && !isLandscape -> buildConstraintSetGbcShell()
+            gbcShell && !isLandscape -> buildConstraintSetGbcShell(shellInset)
             !isLandscape -> buildConstraintSetPortrait()
             allowTouchOverlay -> buildConstraintSetLandscape()
             else -> buildConstraintSetLandscapeNoOverlay()
         }
     }
 
-    private fun buildConstraintSetGbcShell(): ConstraintSet {
+    private fun buildConstraintSetGbcShell(inset: androidx.compose.ui.unit.Dp): ConstraintSet {
         return ConstraintSet {
             val gameView = createRefFor(CONSTRAINTS_GAME_VIEW)
             val gameContainer = createRefFor(CONSTRAINTS_GAME_CONTAINER)
@@ -39,9 +40,9 @@ object GameScreenLayout {
             constrain(gameView) {
                 width = Dimension.fillToConstraints
                 height = Dimension.fillToConstraints
-                top.linkTo(parent.top, margin = 14.dp)
-                absoluteLeft.linkTo(parent.absoluteLeft, margin = 6.dp)
-                absoluteRight.linkTo(parent.absoluteRight, margin = 6.dp)
+                top.linkTo(parent.top, margin = inset + 8.dp)
+                absoluteLeft.linkTo(parent.absoluteLeft, margin = inset)
+                absoluteRight.linkTo(parent.absoluteRight, margin = inset)
                 bottom.linkTo(screenBottom)
             }
 
