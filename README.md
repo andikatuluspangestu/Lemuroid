@@ -1,13 +1,11 @@
-# Lemuroid
+# YALE (Yet Another Lemu Emulator)
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/com.swordfish.lemuroid/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=com.swordfish.lemuroid)
+YALE is a modified version of [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Filippo Scognamiglio, changed in 2026. It adds J2ME support, a core manager, console skins, a redesigned interface and Indonesian translation.
 
-## Description
+Like Lemuroid, it is free software under the [GNU GPL v3](COPYING).
+
+## About Lemuroid
+
 
 Lemuroid is an open-source emulation project for Android based on Libretro. Its main goal is ease of use, good Android integration and a great user experience.
 

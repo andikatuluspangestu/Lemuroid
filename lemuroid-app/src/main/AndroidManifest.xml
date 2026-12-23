@@ -34,13 +34,13 @@
     <application
         android:name="com.swordfish.lemuroid.app.LemuroidApplication"
         android:allowBackup="true"
-        android:banner="@mipmap/ic_banner"
-        android:icon="@mipmap/lemuroid_launcher"
+        android:banner="@mipmap/yale_banner"
+        android:icon="@mipmap/yale_launcher"
         android:isGame="true"
         android:label="@string/lemuroid_name"
         android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
-        android:roundIcon="@mipmap/lemuroid_launcher_round"
+        android:roundIcon="@mipmap/yale_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/LemuroidMaterialTheme">
         <activity
@@ -63,7 +63,7 @@
                 <data
                     android:host="${applicationId}"
                     android:pathPattern="/play-game/id/.*"
-                    android:scheme="lemuroid" />
+                    android:scheme="yale" />
             </intent-filter>
         </activity>
 
@@ -115,7 +115,7 @@
                 <data
                     android:host="${applicationId}"
                     android:pathPattern="/open-leanback"
-                    android:scheme="lemuroid" />
+                    android:scheme="yale" />
             </intent-filter>
         </activity>
 
