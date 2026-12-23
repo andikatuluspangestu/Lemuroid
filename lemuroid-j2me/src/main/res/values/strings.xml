@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j2me_cannot_load">Cannot start this Java game: %1$s</string>
+    <string name="j2me_key_soft_left">Left soft key</string>
+    <string name="j2me_key_soft_right">Right soft key</string>
+    <string name="j2me_key_up">Up</string>
+    <string name="j2me_key_down">Down</string>
+    <string name="j2me_key_left">Left</string>
+    <string name="j2me_key_right">Right</string>
+    <string name="j2me_key_menu">Menu</string>
+    <string name="j2me_key_clear">Clear</string>
+    <string name="j2me_menu_exit">Exit game</string>
+    <string name="j2me_menu_resume">Resume</string>
+</resources>

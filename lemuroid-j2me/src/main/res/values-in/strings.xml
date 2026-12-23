@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j2me_cannot_load">Game Java ini tidak bisa dijalankan: %1$s</string>
+    <string name="j2me_key_soft_left">Tombol pilihan kiri</string>
+    <string name="j2me_key_soft_right">Tombol pilihan kanan</string>
+    <string name="j2me_key_up">Atas</string>
+    <string name="j2me_key_down">Bawah</string>
+    <string name="j2me_key_left">Kiri</string>
+    <string name="j2me_key_right">Kanan</string>
+    <string name="j2me_key_menu">Menu</string>
+    <string name="j2me_key_clear">Hapus</string>
+    <string name="j2me_menu_exit">Keluar dari game</string>
+    <string name="j2me_menu_resume">Lanjutkan</string>
+</resources>
