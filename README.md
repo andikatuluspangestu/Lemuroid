@@ -1,59 +1,70 @@
 # YALE (Yet Another Lemu Emulator)
 
-YALE is a modified version of [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Filippo Scognamiglio, changed in 2026. It adds J2ME support, a core manager, console skins, a redesigned interface and Indonesian translation.
+YALE is a retro game emulator for Android. It is a modified version of [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Filippo Scognamiglio, changed in 2026, and is built on [Libretro](https://www.libretro.com/) cores.
 
-Like Lemuroid, it is free software under the [GNU GPL v3](COPYING).
+<p>
+  <img src="docs/screenshots/konsol.jpg" width="200" alt="Console list with Game Boy, Game Boy Color, Java ME, Nintendo DS and PlayStation">
+  <img src="docs/screenshots/skin.jpg" width="200" alt="Console skin picker for Game Boy Color and Nintendo DS">
+  <img src="docs/screenshots/j2me.jpg" width="200" alt="A J2ME test program running inside the built-in phone frame">
+  <img src="docs/screenshots/about.jpg" width="200" alt="About page with the YALE icon and credits">
+</p>
 
-## About Lemuroid
+## What YALE adds to Lemuroid
 
+- **Java ME (J2ME) games**, run by YALE's own engine on a phone frame with a keypad. No other app is needed.
+- **Console skins**: device shells for Game Boy, Game Boy Color and Nintendo DS in portrait.
+- **Core manager** to download or remove emulator cores ahead of time.
+- **CHD support** and stronger automatic cover art.
+- A redesigned Material 3 interface with light and dark themes.
+- Indonesian translation.
 
-Lemuroid is an open-source emulation project for Android based on Libretro. Its main goal is ease of use, good Android integration and a great user experience.
+### J2ME status
 
-It originated from a rib of [Retrograde](https://github.com/retrograde/retrograde-android), but graduated to a standalone project integrating [LibretroDroid](https://github.com/Swordfish90/LibretroDroid).
+The engine is new and covers only a small part of MIDP.
 
-|Screen 1|Screen 2|Screen 3|
-|---|---|---|
-|![Screen1](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg)|![Screen2](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg)|![Screen3](https://github.com/Swordfish90/Lemuroid/blob/master/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg)|
+- Games can fail to start if they use classes that are not implemented yet.
+- There is no sound and no saved data (RMS), so progress is lost when you leave a game.
+- The screen is fixed at 240x320.
+- Android 8 or newer is required.
 
-### Supported Systems:
-- Atari 2600 (A26) ([stella](https://docs.libretro.com/library/stella/))
-- Atari 7800 (A78) ([prosystem](https://docs.libretro.com/library/prosystem/))
-- Atari Lynx (Lynx) ([handy](https://docs.libretro.com/library/handy/))
-- Nintendo (NES) ([fceumm](https://docs.libretro.com/library/fceumm/))
-- Super Nintendo (SNES) ([snes9x](https://docs.libretro.com/library/snes9x/))
-- Game Boy (GB) ([gambatte](https://docs.libretro.com/library/gambatte/))
-- Game Boy Color (GBC) ([gambatte](https://docs.libretro.com/library/gambatte/))
-- Game Boy Advance (GBA) ([mgba](https://docs.libretro.com/library/mgba/))
-- Sega Genesis (aka Megadrive) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
-- Sega CD (aka Mega CD) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
-- Sega Master System (SMS) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
-- Sega Game Gear (GG) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
-- Nintendo 64 (N64) ([mupen64plus](https://docs.libretro.com/library/mupen64plus/))
-- PlayStation (PSX) ([PCSX-ReARMed](https://docs.libretro.com/library/pcsx_rearmed/))
-- PlayStation Portable (PSP) ([ppsspp](https://docs.libretro.com/library/ppsspp/))
-- FinalBurn Neo (Arcade) ([fbneo](https://github.com/libretro/FBNeo/))
-- Nintendo DS (NDS) ([desmume](https://docs.libretro.com/library/desmume/)/[MelonDS](https://docs.libretro.com/library/melonds/))
-- NEC PC Engine (PCE) ([beetle_pce_fast](https://docs.libretro.com/library/beetle_pce_fast/))
-- Neo Geo Pocket (NGP) ([mednafen_ngp](https://docs.libretro.com/library/beetle_neopop/))
-- Neo Geo Pocket Color (NGC) ([mednafen_ngp](https://docs.libretro.com/library/beetle_neopop/))
-- WonderSwan (WS) ([beetle_cygne](https://docs.libretro.com/library/beetle_cygne/))
-- WonderSwan Color (WSC) ([beetle_cygne](https://docs.libretro.com/library/beetle_cygne/))
-- Nintendo 3DS (3DS) ([citra](https://docs.libretro.com/library/citra/))
+## Supported systems
 
-### Features:
-- Android TV support
-- Automatically save and restore game states.
-- ROMs scanning and indexing
-- Optimized touch controls
-- Quick save/load
-- Support for Zipped ROMs
-- Display simulation (LCD/CRT)
-- Gamepad support
-- Local multiplayer
+Atari 2600, Atari 7800, Atari Lynx, NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS, Nintendo 64, Sega Master System, Sega Genesis (Mega Drive), Sega CD, Sega Game Gear, PlayStation, PlayStation Portable, PC Engine, Neo Geo Pocket, Neo Geo Pocket Color, WonderSwan, WonderSwan Color, FinalBurn Neo (arcade) and Java ME.
+
+YALE ships no games. Use files you have the right to use.
+
+## Features from Lemuroid
+
+- Automatic save and restore of game states, and quick save/load
+- ROM scanning and indexing, including zipped ROMs
+- Customizable touch controls, gamepads and local multiplayer
+- LCD/CRT display filters and HD mode
 - Tilt input
-- Customizable touch controls (size and position)
-- Cloud save sync
-- HD mode
+- Android TV interface
 
-### Languages:
-You can help translate Lemuroid in your native language by going here: https://crowdin.com/project/lemuroid
+## Building
+
+You need JDK 17 and the Android SDK.
+
+```sh
+git clone --recurse-submodules https://github.com/andikatuluspangestu/Lemuroid.git
+cd Lemuroid
+./gradlew :lemuroid-app:assembleFreeDynamicDebug
+```
+
+A release build also needs your own `release.jks` in the project root, matching the `release` signing config in `lemuroid-app/build.gradle.kts`.
+
+If the build runs out of memory, check whether `~/.gradle/gradle.properties` sets a smaller `org.gradle.jvmargs` than this project does, because it takes priority.
+
+The Android application id is `id.yale.emulator`. Module and package names still use `lemuroid`.
+
+## License and credits
+
+YALE is free software under the [GNU General Public License v3.0](COPYING), the same license as Lemuroid.
+
+- [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Filippo Scognamiglio, which grew out of [Retrograde](https://github.com/retrograde/retrograde-android)
+- [LibretroDroid](https://github.com/Swordfish90/LibretroDroid) and the Libretro cores, each under its own license
+- R8/D8, used to run Java games, BSD 3-Clause License
+- Console logos from [Simple Icons](https://simpleicons.org/) (CC0 1.0)
+
+Console names and logos are trademarks of their owners and are used only to identify compatible systems. YALE is not affiliated with or endorsed by them.
