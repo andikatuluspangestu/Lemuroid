@@ -23,7 +23,7 @@ YALE is a retro game emulator for Android. It is a modified version of [Lemuroid
 The engine is new and covers only a small part of MIDP.
 
 - Games can fail to start if they use classes that are not implemented yet.
-- There is no sound and no saved data (RMS), so progress is lost when you leave a game.
+- Saves (RMS) and sound (tones, MIDI, WAV, MP3, AMR) are implemented but have not been tested with many games.
 - The screen is fixed at 240x320.
 - Android 8 or newer is required.
 

@@ -5,18 +5,26 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.util.Log
+import java.io.File
 import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.microedition.lcdui.Canvas
 import javax.microedition.lcdui.Displayable
 import javax.microedition.lcdui.Graphics
+import javax.microedition.media.Manager
 import javax.microedition.midlet.MIDlet
+import javax.microedition.rms.RecordStore
 
 /**
  * Everything a running MIDlet talks to: the screen it paints on, the thread its callbacks run on, its
  * properties and resources. There is one per process, since each MIDlet runs in its own process.
  */
-class J2meRuntime(val width: Int, val height: Int) {
+class J2meRuntime(
+    val width: Int,
+    val height: Int,
+    private val savesRoot: File,
+    private val soundRoot: File,
+) {
     val screen: Bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
 
     private val graphics = Graphics(screen)
@@ -48,6 +56,7 @@ class J2meRuntime(val width: Int, val height: Int) {
 
     fun start(midlet: LoadedMidlet) {
         loaded = midlet
+        RecordStore.internalSetDirectory(File(savesRoot, saveFolderName(midlet)))
         handler.post {
             try {
                 val constructor = midlet.mainClass.getDeclaredConstructor()
@@ -60,6 +69,20 @@ class J2meRuntime(val width: Int, val height: Int) {
                 onExit?.invoke()
             }
         }
+    }
+
+    // The same game keeps its saves when the jar is renamed or moved.
+    private fun saveFolderName(midlet: LoadedMidlet): String {
+        val id = midlet.properties["MIDlet-Vendor"].orEmpty() + "/" + midlet.name
+        val readable = id.replace(Regex("[^A-Za-z0-9._-]"), "_").take(64)
+        return "$readable-${Integer.toHexString(id.hashCode())}"
+    }
+
+    // Scratch space for the sounds of the running game.
+    fun soundDirectory(): File = soundRoot.apply { mkdirs() }
+
+    fun setInBackground(background: Boolean) {
+        Manager.internalSuspend(background)
     }
 
     fun stop() {

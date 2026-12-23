@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.j2me
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -24,8 +25,10 @@ class J2meActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        volumeControlStream = AudioManager.STREAM_MUSIC
 
-        runtime = J2meRuntime(SCREEN_WIDTH, SCREEN_HEIGHT)
+        val soundDirectory = File(cacheDir, "j2me-sound").apply { deleteRecursively() }
+        runtime = J2meRuntime(SCREEN_WIDTH, SCREEN_HEIGHT, File(filesDir, "j2me-saves"), soundDirectory)
         J2meRuntime.install(runtime)
 
         val screen = ScreenView(this, runtime.screen) { action, x, y -> runtime.pointer(action, x, y) }
@@ -141,6 +144,16 @@ class J2meActivity : Activity() {
             KeyEvent.KEYCODE_POUND -> 35
             else -> null
         }
+
+    override fun onStart() {
+        super.onStart()
+        runtime.setInBackground(false)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        runtime.setInBackground(true)
+    }
 
     override fun onDestroy() {
         super.onDestroy()
