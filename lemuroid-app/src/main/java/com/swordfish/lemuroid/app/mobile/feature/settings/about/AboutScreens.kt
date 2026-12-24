@@ -38,7 +38,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLin
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 import com.swordfish.lemuroid.app.utils.android.settings.SettingsIcon
 
-private const val FORK_URL = "https://github.com/andikatuluspangestu/Lemuroid"
+private const val FORK_URL = "https://github.com/andikatuluspangestu/yale-emulator"
 private const val UPSTREAM_URL = "https://github.com/Swordfish90/Lemuroid"
 
 @Composable

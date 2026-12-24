@@ -11,7 +11,7 @@ plugins {
 android {
     defaultConfig {
         versionCode = 252
-        versionName = "1.17.0" // Always remember to update Cores Tag!
+        versionName = "1.0.0" // Cores have their own tag, see CoreUpdaterImpl.CORES_VERSION.
         applicationId = "id.yale.emulator"
     }
     flavorDimensions += listOf("opensource", "cores")

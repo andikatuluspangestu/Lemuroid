@@ -47,8 +47,8 @@ YALE ships no games. Use files you have the right to use.
 You need JDK 17 and the Android SDK.
 
 ```sh
-git clone --recurse-submodules https://github.com/andikatuluspangestu/Lemuroid.git
-cd Lemuroid
+git clone --recurse-submodules https://github.com/andikatuluspangestu/yale-emulator.git
+cd yale-emulator
 ./gradlew :lemuroid-app:assembleFreeDynamicDebug
 ```
 
