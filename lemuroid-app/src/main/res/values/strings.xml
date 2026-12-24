@@ -308,4 +308,15 @@
     <string name="shell_skin_teal">Teal</string>
     <string name="shell_skin_atomic">Atomic purple</string>
     <string name="shell_skin_onyx">Onyx black</string>
+    <string name="settings_title_library">Game library</string>
+    <string name="settings_description_library">Game folder, rescan, cores and BIOS</string>
+    <string name="settings_title_display">Display</string>
+    <string name="settings_description_display">Theme, console skins and screen</string>
+    <string name="settings_title_controls">Controls</string>
+    <string name="settings_description_controls">Vibration and gamepad</string>
+    <string name="settings_title_system">Saves and advanced</string>
+    <string name="settings_description_system">Autosave, sync and other options</string>
+    <string name="settings_category_cores">Cores and BIOS</string>
+    <string name="settings_category_theme">Appearance</string>
+    <string name="settings_category_screen">Game screen</string>
 </resources>

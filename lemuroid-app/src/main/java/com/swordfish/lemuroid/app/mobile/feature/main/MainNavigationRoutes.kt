@@ -67,6 +67,30 @@ enum class MainRoute(
         titleId = R.string.title_settings,
         showBottomNavigation = false,
     ),
+    SETTINGS_LIBRARY(
+        route = "settings/library",
+        titleId = R.string.settings_title_library,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_DISPLAY(
+        route = "settings/display",
+        titleId = R.string.settings_title_display,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_CONTROLS(
+        route = "settings/controls",
+        titleId = R.string.settings_title_controls,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_SYSTEM(
+        route = "settings/system",
+        titleId = R.string.settings_title_system,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_ADVANCED(
         route = "settings/advanced",
         titleId = R.string.settings_title_advanced_settings,

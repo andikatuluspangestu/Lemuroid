@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.documentfile.provider.DocumentFile
@@ -45,8 +46,43 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 
+/** Main settings page: one row per category, so the whole list fits on one screen. */
 @Composable
 fun SettingsScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+) {
+    LemuroidSettingsPage(modifier = modifier) {
+        LemuroidCardSettingsGroup {
+            CategoryLink(navController, MainRoute.SETTINGS_LIBRARY, Icons.Outlined.Folder, R.string.settings_description_library)
+            CategoryLink(navController, MainRoute.SETTINGS_DISPLAY, Icons.Outlined.DarkMode, R.string.settings_description_display)
+            CategoryLink(navController, MainRoute.SETTINGS_CONTROLS, Icons.Outlined.SportsEsports, R.string.settings_description_controls)
+            CategoryLink(navController, MainRoute.SETTINGS_SYSTEM, Icons.Outlined.Save, R.string.settings_description_system)
+        }
+        LemuroidCardSettingsGroup {
+            CategoryLink(navController, MainRoute.SETTINGS_ABOUT, Icons.Outlined.Info, R.string.settings_description_about)
+            CategoryLink(navController, MainRoute.SETTINGS_LICENSES, Icons.Outlined.Description, R.string.settings_description_licenses)
+        }
+    }
+}
+
+@Composable
+private fun CategoryLink(
+    navController: NavController,
+    route: MainRoute,
+    icon: ImageVector,
+    descriptionId: Int,
+) {
+    LemuroidSettingsMenuLink(
+        icon = { SettingsIcon(icon) },
+        title = { Text(text = stringResource(id = route.titleId)) },
+        subtitle = { Text(text = stringResource(id = descriptionId)) },
+        onClick = { navController.navigateToRoute(route) },
+    )
+}
+
+@Composable
+fun SettingsLibraryScreen(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel,
     navController: NavController,
@@ -73,35 +109,55 @@ fun SettingsScreen(
             indexingInProgress = indexingInProgress,
             scanInProgress = scanInProgress,
         )
-        GeneralSettings(navController = navController)
-        InputSettings(navController = navController)
-        MiscSettings(
-            indexingInProgress = indexingInProgress,
-            isSaveSyncSupported = state.isSaveSyncSupported,
-            navController = navController,
-        )
+        CoreSettings(indexingInProgress = indexingInProgress, navController = navController)
     }
 }
 
 @Composable
-private fun MiscSettings(
+fun SettingsDisplayScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+) {
+    LemuroidSettingsPage(modifier = modifier) {
+        AppearanceSettings(navController = navController)
+        ScreenSettings()
+    }
+}
+
+@Composable
+fun SettingsControlsScreen(
+    modifier: Modifier = Modifier,
+    navController: NavController,
+) {
+    LemuroidSettingsPage(modifier = modifier) {
+        InputSettings(navController = navController)
+    }
+}
+
+@Composable
+fun SettingsSystemScreen(
+    modifier: Modifier = Modifier,
+    viewModel: SettingsViewModel,
+    navController: NavController,
+) {
+    val state =
+        viewModel.uiState
+            .collectAsState(SettingsViewModel.State())
+            .value
+
+    LemuroidSettingsPage(modifier = modifier) {
+        SaveSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
+    }
+}
+
+@Composable
+private fun CoreSettings(
     indexingInProgress: Boolean,
-    isSaveSyncSupported: Boolean,
     navController: NavController,
 ) {
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_cores)) },
     ) {
-        if (isSaveSyncSupported) {
-            LemuroidSettingsMenuLink(
-                icon = { SettingsIcon(Icons.Outlined.CloudSync) },
-                title = { Text(text = stringResource(id = R.string.settings_title_save_sync)) },
-                subtitle = {
-                    Text(text = stringResource(id = R.string.settings_description_save_sync))
-                },
-                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SAVE_SYNC) },
-            )
-        }
         LemuroidSettingsMenuLink(
             icon = { SettingsIcon(Icons.Outlined.Download) },
             title = { Text(text = stringResource(id = R.string.settings_title_core_manager)) },
@@ -119,6 +175,31 @@ private fun MiscSettings(
             enabled = !indexingInProgress,
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
         )
+    }
+}
+
+@Composable
+private fun SaveSettings(
+    isSaveSyncSupported: Boolean,
+    navController: NavController,
+) {
+    LemuroidCardSettingsGroup {
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_autosave, true),
+            icon = { SettingsIcon(Icons.Outlined.Save) },
+            title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_autosave)) },
+        )
+        if (isSaveSyncSupported) {
+            LemuroidSettingsMenuLink(
+                icon = { SettingsIcon(Icons.Outlined.CloudSync) },
+                title = { Text(text = stringResource(id = R.string.settings_title_save_sync)) },
+                subtitle = {
+                    Text(text = stringResource(id = R.string.settings_description_save_sync))
+                },
+                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SAVE_SYNC) },
+            )
+        }
         LemuroidSettingsMenuLink(
             icon = { SettingsIcon(Icons.Outlined.Build) },
             title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
@@ -126,18 +207,6 @@ private fun MiscSettings(
                 Text(text = stringResource(id = R.string.settings_description_advanced_settings))
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
-        )
-        LemuroidSettingsMenuLink(
-            icon = { SettingsIcon(Icons.Outlined.Info) },
-            title = { Text(text = stringResource(id = R.string.settings_title_about)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_about)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ABOUT) },
-        )
-        LemuroidSettingsMenuLink(
-            icon = { SettingsIcon(Icons.Outlined.Description) },
-            title = { Text(text = stringResource(id = R.string.settings_title_licenses)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_licenses)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_LICENSES) },
         )
     }
 }
@@ -172,12 +241,9 @@ private fun InputSettings(navController: NavController) {
 }
 
 @Composable
-private fun GeneralSettings(navController: NavController) {
-    val hdMode = booleanPreferenceState(R.string.pref_key_hd_mode, false)
-    val immersiveMode = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false)
-
+private fun AppearanceSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_general)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_theme)) },
     ) {
         LemuroidSettingsList(
             state =
@@ -196,12 +262,17 @@ private fun GeneralSettings(navController: NavController) {
             subtitle = { Text(text = stringResource(id = R.string.settings_description_shell_skins)) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SHELL_SKINS) },
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_autosave, true),
-            icon = { SettingsIcon(Icons.Outlined.Save) },
-            title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_autosave)) },
-        )
+    }
+}
+
+@Composable
+private fun ScreenSettings() {
+    val hdMode = booleanPreferenceState(R.string.pref_key_hd_mode, false)
+    val immersiveMode = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false)
+
+    LemuroidCardSettingsGroup(
+        title = { Text(text = stringResource(id = R.string.settings_category_screen)) },
+    ) {
         LemuroidSettingsSwitch(
             state = immersiveMode,
             icon = { SettingsIcon(Icons.Outlined.Fullscreen) },

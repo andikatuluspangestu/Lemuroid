@@ -53,7 +53,11 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManage
 import com.swordfish.lemuroid.app.mobile.feature.settings.coremanager.CoreManagerViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.coreselection.CoresSelectionViewModel
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsControlsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsDisplayScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsLibraryScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsSystemScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsViewModel
@@ -163,11 +167,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     ?.let { MainRoute.findByRoute(it) }
                     ?: MainRoute.HOME
 
-            val infoDialogDisplayed =
-                remember {
-                    mutableStateOf(false)
-                }
-
             LaunchedEffect(currentRoute) {
                 mainViewModel.changeRoute(currentRoute)
             }
@@ -189,10 +188,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                 gameInteractor.onFavoriteToggle(game, isFavorite)
             }
 
-            val onHelpPressed = {
-                infoDialogDisplayed.value = true
-            }
-
             val mainUIState =
                 mainViewModel.state
                     .collectAsState(MainViewModel.UiState())
@@ -203,7 +198,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     MainTopBar(
                         currentRoute = currentRoute,
                         navController = navController,
-                        onHelpPressed = onHelpPressed,
                         mainUIState = mainUIState,
                         onUpdateQueryString = { mainViewModel.changeQueryString(it) },
                     )
@@ -304,6 +298,44 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     }
                     composable(MainRoute.SETTINGS) {
                         SettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_LIBRARY) {
+                        SettingsLibraryScreen(
+                            modifier = Modifier.padding(padding),
+                            viewModel =
+                                viewModel(
+                                    factory =
+                                        SettingsViewModel.Factory(
+                                            applicationContext,
+                                            settingsInteractor,
+                                            saveSyncManager,
+                                            FlowSharedPreferences(
+                                                SharedPreferencesHelper.getLegacySharedPreferences(
+                                                    applicationContext,
+                                                ),
+                                            ),
+                                        ),
+                                ),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_DISPLAY) {
+                        SettingsDisplayScreen(
+                            modifier = Modifier.padding(padding),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_CONTROLS) {
+                        SettingsControlsScreen(
+                            modifier = Modifier.padding(padding),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_SYSTEM) {
+                        SettingsSystemScreen(
                             modifier = Modifier.padding(padding),
                             viewModel =
                                 viewModel(
@@ -423,9 +455,6 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                 onClearCustomCoverUri = { game -> gameInteractor.onClearCustomCoverUri(game) },
             )
 
-            if (infoDialogDisplayed.value) {
-                InfoDialog(onDismiss = { infoDialogDisplayed.value = false })
-            }
         }
     }
 

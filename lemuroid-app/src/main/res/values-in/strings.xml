@@ -308,4 +308,15 @@
     <string name="shell_skin_teal">Tosca</string>
     <string name="shell_skin_atomic">Ungu atomik</string>
     <string name="shell_skin_onyx">Hitam onyx</string>
+    <string name="settings_title_library">Pustaka game</string>
+    <string name="settings_description_library">Folder game, pindai ulang, core, dan BIOS</string>
+    <string name="settings_title_display">Tampilan</string>
+    <string name="settings_description_display">Tema, skin konsol, dan layar game</string>
+    <string name="settings_title_controls">Kontrol</string>
+    <string name="settings_description_controls">Getaran dan gamepad</string>
+    <string name="settings_title_system">Simpanan dan lanjutan</string>
+    <string name="settings_description_system">Simpan otomatis, sinkronisasi, dan opsi lain</string>
+    <string name="settings_category_cores">Core dan BIOS</string>
+    <string name="settings_category_theme">Tema</string>
+    <string name="settings_category_screen">Layar game</string>
 </resources>

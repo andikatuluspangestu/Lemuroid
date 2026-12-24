@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,7 +50,6 @@ import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 fun MainTopBar(
     currentRoute: MainRoute,
     navController: NavHostController,
-    onHelpPressed: () -> Unit,
     onUpdateQueryString: (String) -> Unit,
     mainUIState: MainViewModel.UiState,
 ) {
@@ -60,7 +58,6 @@ fun MainTopBar(
             route = currentRoute,
             navController = navController,
             mainUIState = mainUIState,
-            onHelpPressed = onHelpPressed,
             onUpdateQueryString = onUpdateQueryString,
         )
 
@@ -76,7 +73,6 @@ fun LemuroidTopAppBar(
     route: MainRoute,
     navController: NavController,
     mainUIState: MainViewModel.UiState,
-    onHelpPressed: () -> Unit,
     onUpdateQueryString: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -102,7 +98,7 @@ fun LemuroidTopAppBar(
             ),
         navigationIcon = {
             AnimatedVisibility(
-                visible = route.parent != null,
+                visible = route.parent != null || route == MainRoute.SETTINGS,
                 enter = fadeIn(),
                 exit = fadeOut(),
             ) {
@@ -120,7 +116,6 @@ fun LemuroidTopAppBar(
                 navController = navController,
                 context = context,
                 saveSyncEnabled = mainUIState.saveSyncEnabled,
-                onHelpPressed = onHelpPressed,
                 operationsInProgress = mainUIState.operationInProgress,
             )
         },
@@ -134,17 +129,8 @@ fun LemuroidTopBarActions(
     context: Context,
     saveSyncEnabled: Boolean,
     operationsInProgress: Boolean,
-    onHelpPressed: () -> Unit,
 ) {
     Row {
-        IconButton(
-            onClick = { onHelpPressed() },
-        ) {
-            Icon(
-                Icons.Outlined.Info,
-                stringResource(R.string.mobile_settings_help),
-            )
-        }
         if (saveSyncEnabled) {
             IconButton(
                 onClick = { SaveSyncWork.enqueueManualWork(context.applicationContext) },
