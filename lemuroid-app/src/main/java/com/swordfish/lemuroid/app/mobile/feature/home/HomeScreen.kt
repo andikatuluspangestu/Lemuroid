@@ -9,8 +9,8 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -30,13 +31,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +47,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -180,14 +177,6 @@ private fun HomeScreen(
         if (state.recentGames.isNotEmpty()) {
             Section(
                 title = stringResource(R.string.recent),
-                icon = {
-                    Icon(
-                        imageVector = Icons.Outlined.History,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                },
-                iconBackground = MaterialTheme.colorScheme.secondaryContainer,
                 games = state.recentGames,
                 onGameClicked = onGameClicked,
                 onGameLongClick = onGameLongClick,
@@ -198,14 +187,6 @@ private fun HomeScreen(
             val title = stringResource(section.metaSystem.titleResId)
             Section(
                 title = title,
-                icon = {
-                    Image(
-                        modifier = Modifier.size(26.dp),
-                        painter = painterResource(section.metaSystem.imageResId),
-                        contentDescription = null,
-                    )
-                },
-                iconBackground = Color(section.metaSystem.color()),
                 games = section.games,
                 onGameClicked = onGameClicked,
                 onGameLongClick = onGameLongClick,
@@ -219,48 +200,45 @@ private fun HomeScreen(
 @Composable
 private fun Section(
     title: String,
-    icon: @Composable () -> Unit,
-    iconBackground: Color,
     games: List<Game>,
     onGameClicked: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
     onOpenAll: (() -> Unit)? = null,
     openAllLabel: String = "",
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The whole header opens the console, not only the arrow.
+        val openAll =
+            if (onOpenAll != null) {
+                Modifier.clickable(role = Role.Button, onClickLabel = openAllLabel, onClick = onOpenAll)
+            } else {
+                Modifier
+            }
+
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .then(openAll)
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(iconBackground),
-                contentAlignment = Alignment.Center,
-            ) {
-                icon()
-            }
             Text(
                 modifier = Modifier.weight(1f),
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (onOpenAll != null) {
-                FilledTonalIconButton(
-                    onClick = onOpenAll,
-                    shape = IconButtonDefaults.filledShape,
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = openAllLabel,
-                    )
-                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
 
