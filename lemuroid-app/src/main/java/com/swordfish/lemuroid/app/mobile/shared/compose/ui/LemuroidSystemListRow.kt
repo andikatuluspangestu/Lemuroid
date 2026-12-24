@@ -1,9 +1,5 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -15,15 +11,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
+import com.swordfish.lemuroid.common.graphics.ColorUtils
+import com.swordfish.lemuroid.lib.library.MetaSystemID
 
 @Composable
 fun LemuroidSystemListRow(
@@ -44,7 +41,7 @@ fun LemuroidSystemListRow(
     ) {
         ListItem(
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            leadingContent = { SystemTile(system) },
+            leadingContent = { SystemLogo(system) },
             headlineContent = { Text(stringResource(system.metaSystem.titleResId)) },
             supportingContent = { Text(stringResource(R.string.system_grid_details, system.count.toString())) },
             trailingContent = {
@@ -55,20 +52,15 @@ fun LemuroidSystemListRow(
 }
 
 @Composable
-private fun SystemTile(system: MetaSystemInfo) {
-    Box(
-        modifier =
-            Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color(system.metaSystem.color())),
-        contentAlignment = Alignment.Center,
-    ) {
-        // The name is next to the tile, so the logo needs no description of its own.
-        Image(
-            modifier = Modifier.fillMaxSize(0.75f),
-            painter = painterResource(id = system.metaSystem.imageResId),
-            contentDescription = null,
-        )
-    }
+private fun SystemLogo(system: MetaSystemInfo) {
+    // Each console has its own hue, lighter on dark surfaces so the logo stays readable.
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val hue = system.metaSystem.ordinal.toFloat() / MetaSystemID.values().size
+    // The name is next to the logo, so it needs no description of its own.
+    Icon(
+        modifier = Modifier.size(48.dp),
+        painter = painterResource(id = system.metaSystem.imageResId),
+        contentDescription = null,
+        tint = Color(ColorUtils.color(hue, saturation = 0.7f, lightness = if (isDark) 0.7f else 0.38f)),
+    )
 }
